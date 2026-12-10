@@ -5,7 +5,7 @@ import { rango } from '../../src/nucleo.js';
 import { safeUrl, urlBooking } from '../../src/enlaces.js';
 
 const TABLA = {
-  nafta: { supuesto: 20, oficial: 5, web: 10, manual: 10 }, peajes: { manual: 10 }, 'cruce de frontera': { supuesto: 20 },
+  nafta: { supuesto: 20, oficial: 5, web: 10, manual: 10 }, peajes: { manual: 10, supuesto: 30 }, 'cruce de frontera': { supuesto: 20 },
   micro: { supuesto: 25 }, avion: { supuesto: 35 },
   alojamiento: { cotizacion: 5, web: 15, guardado: 25, ia: 25, supuesto: 40, manual: 10 }, 'noches de paso': { supuesto: 40 },
   comida: { supuesto: 25, manual: 10 }, actividades: { guardado: 20, web: 15, supuesto: 30, manual: 10 },

@@ -27,13 +27,15 @@ with sync_playwright() as p:
     ctx.on("requestfinished", lambda req: llegaron.append(req.url) if urlparse(req.url).netloc != propio else None)
     pag = ctx.new_page()
     pag.goto(a.url)
+    pag.wait_for_selector("button.principal")
+    pag.click("button.principal")
     pag.wait_for_selector("a.reservar")
     esquemas = pag.eval_on_selector_all("a[href]", "els => els.map(e => e.getAttribute('href').split(':')[0])")
     if any(e in ("mailto", "tel") for e in esquemas):
         fallas.append("hay enlaces mailto: o tel: directos")
     try:
         with ctx.expect_page(timeout=5000):
-            pag.click("a.reservar")
+            pag.locator("a.reservar").first.click()
     except Exception:
         fallas.append("Reservar no abrio nada que la guardia pudiera ver")
     nav.close()

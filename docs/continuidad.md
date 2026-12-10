@@ -8,11 +8,19 @@ Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del due�
   sin build)**: 9,33 contra 7,22 (Rust/WASM) y 6,83 (TS+Preact). Los tres dan 0 diferencias en 10.012 casos y las 3 cifras de control.
   Contra c2 es empate técnico (depende de UNA muestra). **El dueño decide**: c1 (regla) o c2. Los perdedores siguen en `torneo/`
   (no se borran hasta su OK).
-- **Fase 0 (esqueleto): CONSTRUIDA y probada en local; falta publicarla en vivo.** c1 está promovido a la raíz (`src/`, `public/`,
-  `worker/`, `wrangler.toml`). `puerta.py`: **20 de 24 verdes**. Rojas: P15 (se cierra al final con `evidencia/cierre.md`),
-  P18 (Semgrep no instalado: sin autorización), P19 (solo por la historia vieja, ver abajo), H1 (visto bueno del dueño).
-- P07/P08/P10/P11 corren contra `tools/servir-worker.mjs` (corre `worker/index.js` de verdad con `dist/`, sin instalar wrangler,
-  `node tools/servir-worker.mjs 8787`). Contra Cloudflare real falta el token y el dominio (guía en `docs/guia-dueno-cloudflare.md`).
+- **Fase 0 (esqueleto): HECHA y en vivo.** Después el dueño pidió la app de verdad (D14); **construida en esta rama, probada en
+  local, NO publicada: espera el visto bueno del dueño sobre las capturas** (`python -X utf8 tools/capturas.py`). Contenido: portada
+  SVG con cielo por hora y clima, formulario (origen, país→región→provincia con Argentina y 5 limítrofes, horas de manejo,
+  personas, presupuesto, calendario de rango), motor `src/presupuesto.js` (3 niveles, tarifas SUPUESTAS de demostración,
+  noches de paso por horas de manejo, frontera), resultados con rango y mapa, tema claro/oscuro. Puertas: 20 de 24 verdes;
+  rojas P15 (se cierra al final), P18, P19 (solo la historia vieja) y H1.
+- **Mapa: HOY es una línea recta estimada sobre fondo liso, NO un mapa real (D15).** Para calles y ruta por camino hace falta
+  decisión del dueño. Recomendado: base PMTiles de OpenStreetMap recortada a Argentina y limítrofes (funciona sin internet,
+  descarga única de tamaño NO verificado) alojada en R2 de Cloudflare + ruta por camino con OpenRouteService (cuenta gratis,
+  límite diario NO verificado hoy) llamada desde el Worker para no exponer la clave. Alternativa rápida: servicios públicos de
+  rutas y teselas (sin cuenta, pero solo con internet y con uso justo, no pensados para una app pública). `src/mapa.js` ya tiene
+  `estiloMapa()` como único punto donde enchufar las teselas.
+- **Clima en vivo y ubicación real (D16): sin hacer.** `src/clima.js` ya recibe `{hora, clima}`; falta la fuente externa y su ficha.
 - **Repo público CREADO** (10/12/2026): https://github.com/luismarceloescudero-debug/ruta (MIT). Se subió la rama limpia `publicar`
   como `main` (autor noreply; P19 en verde sobre ese clon: 0 correos personales, 0 nombre propio, 0 textos de datos reales).
   La rama `worktree-fase-t-0` conserva la historia vieja con el correo del dueño: **NO subirla ni subir la etiqueta `inicio-fase-t`**.

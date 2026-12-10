@@ -3,7 +3,7 @@
 //   - nada que no sea GET del mismo origen (Booking, WhatsApp, etc. no pasan por aca),
 //   - /ir, /api y /version (siempre van a la red).
 const VERSION = 'ruta-sw-1';
-const PRECARGA = ['./', './datos/escapadas.json', './datos/rutas.json', './datos/cotizaciones.json', './manifest.webmanifest'];
+const PRECARGA = ['./', './datos/lugares.json', './datos/cotizaciones.json', './manifest.webmanifest'];
 const NUNCA = [/^\/ir(\/|$)/, /^\/api(\/|$)/, /^\/version$/];
 
 self.addEventListener('install', (e) => {

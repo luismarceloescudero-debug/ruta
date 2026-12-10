@@ -16,7 +16,7 @@ MONEDAS = ("ARS", "USD", "CLP", "BRL")  # BRL: el oraculo es la especificacion; 
 # Incertidumbre por rubro y origen (fraccion del valor de la fila). Un par que no esta aca es error.
 INCERT = {
     "nafta": {"supuesto": ".2", "oficial": ".05", "web": ".1", "manual": ".1"},
-    "peajes": {"manual": ".1"},
+    "peajes": {"manual": ".1", "supuesto": ".3"},
     "cruce de frontera": {"supuesto": ".2"},
     "micro": {"supuesto": ".25"},
     "avion": {"supuesto": ".35"},

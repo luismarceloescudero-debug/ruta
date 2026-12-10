@@ -3,14 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RUTA</title>
+<title>RUTA · presupuesto de escapadas por ruta</title>
+<link rel="stylesheet" href="./estilos.css">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./estilos.css">
-<meta name="theme-color" content="#1f5f4a">
+<link rel="modulepreload" href="./main.js">
+<link rel="modulepreload" href="./ui.js">
+<link rel="modulepreload" href="./nucleo.js">
+<link rel="modulepreload" href="./enlaces.js">
+<link rel="modulepreload" href="./geo.js">
+<link rel="modulepreload" href="./presupuesto.js">
+<link rel="modulepreload" href="./clima.js">
+<link rel="modulepreload" href="./portada.js">
+<link rel="modulepreload" href="./tema.js">
+<link rel="modulepreload" href="./calendario.js">
+<link rel="modulepreload" href="./formulario.js">
+<link rel="modulepreload" href="./mapa.js">
+<link rel="modulepreload" href="./resultados.js">
+<link rel="preload" as="fetch" href="./datos/lugares.json" crossorigin>
+<link rel="preload" as="fetch" href="./datos/cotizaciones.json" crossorigin>
+<meta name="theme-color" content="#f4f0ff">
 </head>
 <body>
-<div id="raiz"></div>
+<div id="raiz"><section class="portada" data-fase="noche" data-clima="despejado" aria-label="Portada"><div class="cielos"><div class="cielo noche"></div></div><div class="portada-texto"><p class="sobre">Escapadas por ruta</p><h1>RUTA</h1><p class="bajada">Contanos de dónde salís y adónde querés ir: te armamos 3 presupuestos, del Económico al Confort, con rango y sin sorpresas.</p></div></section></div>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

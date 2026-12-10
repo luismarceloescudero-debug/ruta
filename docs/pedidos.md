@@ -18,3 +18,6 @@ Cada pedido tiene un número D, el texto casi literal y un estado: `abierto`, `e
 | D11 | Repo público y de código abierto; con y sin red; carga manual de todo dato | en curso |
 | D12 | Búsquedas, precios y recomendaciones verificadas; 3 opciones por presupuesto | esperando al dueño |
 | D13 | Recorte de alcance (sin IA, login, APK ni Reels): elegir alternativa | esperando al dueño |
+| D14 | App completa: portada viva (ruta en la montaña, día/noche, clima), formulario con calendario y destinos por país/región/provincia, 3 presupuestos Económico/Medio/Confort, tema claro/oscuro, color y animación | hecho en local, falta visto bueno (spec: `docs/specs/app-completa.md`) |
+| D15 | Ruta en un mapa real (calles, pueblos, ruta por camino), 100 % realista y funcional | esperando al dueño: necesita datos de mapa y un servicio de rutas (ver continuidad) |
+| D16 | Clima en vivo y ubicación en tiempo real en la portada | esperando al dueño: servicio externo de clima, permiso de ubicación y ficha |

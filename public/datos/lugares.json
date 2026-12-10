@@ -1,0 +1,102 @@
+{
+ "_nota": "Coordenadas APROXIMADAS (± 0,1 grados) de la capital de cada provincia, region o departamento. Sin verificar contra fuente oficial: las distancias son estimadas.",
+ "paises": [
+  {"id": "ar", "nombre": "Argentina", "regiones": [
+   {"id": "ar-pampeana", "nombre": "Buenos Aires y Pampa", "lugares": [
+    {"id": "ar-caba", "nombre": "Ciudad de Buenos Aires", "lat": -34.60, "lon": -58.38},
+    {"id": "ar-bsas", "nombre": "Buenos Aires (La Plata)", "lat": -34.92, "lon": -57.95},
+    {"id": "ar-santafe", "nombre": "Santa Fe", "lat": -31.63, "lon": -60.70},
+    {"id": "ar-cordoba", "nombre": "Córdoba", "lat": -31.42, "lon": -64.18},
+    {"id": "ar-entrerios", "nombre": "Entre Ríos (Paraná)", "lat": -31.73, "lon": -60.53},
+    {"id": "ar-lapampa", "nombre": "La Pampa (Santa Rosa)", "lat": -36.62, "lon": -64.29}]},
+   {"id": "ar-cuyo", "nombre": "Cuyo", "lugares": [
+    {"id": "ar-mendoza", "nombre": "Mendoza", "lat": -32.89, "lon": -68.84},
+    {"id": "ar-sanjuan", "nombre": "San Juan", "lat": -31.54, "lon": -68.54},
+    {"id": "ar-sanluis", "nombre": "San Luis", "lat": -33.30, "lon": -66.34},
+    {"id": "ar-larioja", "nombre": "La Rioja", "lat": -29.41, "lon": -66.86}]},
+   {"id": "ar-noa", "nombre": "Noroeste", "lugares": [
+    {"id": "ar-salta", "nombre": "Salta", "lat": -24.78, "lon": -65.41},
+    {"id": "ar-jujuy", "nombre": "Jujuy", "lat": -24.19, "lon": -65.30},
+    {"id": "ar-tucuman", "nombre": "Tucumán", "lat": -26.82, "lon": -65.22},
+    {"id": "ar-catamarca", "nombre": "Catamarca", "lat": -28.47, "lon": -65.78},
+    {"id": "ar-sgo", "nombre": "Santiago del Estero", "lat": -27.78, "lon": -64.26}]},
+   {"id": "ar-nea", "nombre": "Noreste", "lugares": [
+    {"id": "ar-misiones", "nombre": "Misiones (Posadas)", "lat": -27.37, "lon": -55.90},
+    {"id": "ar-corrientes", "nombre": "Corrientes", "lat": -27.47, "lon": -58.83},
+    {"id": "ar-chaco", "nombre": "Chaco (Resistencia)", "lat": -27.45, "lon": -58.99},
+    {"id": "ar-formosa", "nombre": "Formosa", "lat": -26.18, "lon": -58.17}]},
+   {"id": "ar-patagonia", "nombre": "Patagonia", "lugares": [
+    {"id": "ar-neuquen", "nombre": "Neuquén", "lat": -38.95, "lon": -68.06},
+    {"id": "ar-rionegro", "nombre": "Río Negro (Viedma)", "lat": -40.81, "lon": -63.00},
+    {"id": "ar-chubut", "nombre": "Chubut (Rawson)", "lat": -43.30, "lon": -65.10},
+    {"id": "ar-santacruz", "nombre": "Santa Cruz (Río Gallegos)", "lat": -51.62, "lon": -69.22},
+    {"id": "ar-tdf", "nombre": "Tierra del Fuego (Ushuaia)", "lat": -54.80, "lon": -68.30}]}]},
+  {"id": "cl", "nombre": "Chile", "regiones": [
+   {"id": "cl-norte", "nombre": "Norte", "lugares": [
+    {"id": "cl-arica", "nombre": "Arica y Parinacota", "lat": -18.48, "lon": -70.31},
+    {"id": "cl-tarapaca", "nombre": "Tarapacá (Iquique)", "lat": -20.21, "lon": -70.15},
+    {"id": "cl-antofagasta", "nombre": "Antofagasta", "lat": -23.65, "lon": -70.40},
+    {"id": "cl-atacama", "nombre": "Atacama (Copiapó)", "lat": -27.37, "lon": -70.33}]},
+   {"id": "cl-centro", "nombre": "Centro", "lugares": [
+    {"id": "cl-coquimbo", "nombre": "Coquimbo (La Serena)", "lat": -29.90, "lon": -71.25},
+    {"id": "cl-valparaiso", "nombre": "Valparaíso", "lat": -33.05, "lon": -71.62},
+    {"id": "cl-santiago", "nombre": "Región Metropolitana (Santiago)", "lat": -33.45, "lon": -70.67},
+    {"id": "cl-ohiggins", "nombre": "O'Higgins (Rancagua)", "lat": -34.17, "lon": -70.74},
+    {"id": "cl-maule", "nombre": "Maule (Talca)", "lat": -35.43, "lon": -71.66},
+    {"id": "cl-nuble", "nombre": "Ñuble (Chillán)", "lat": -36.61, "lon": -72.10}]},
+   {"id": "cl-sur", "nombre": "Sur", "lugares": [
+    {"id": "cl-biobio", "nombre": "Biobío (Concepción)", "lat": -36.83, "lon": -73.05},
+    {"id": "cl-araucania", "nombre": "Araucanía (Temuco)", "lat": -38.74, "lon": -72.60},
+    {"id": "cl-losrios", "nombre": "Los Ríos (Valdivia)", "lat": -39.81, "lon": -73.25},
+    {"id": "cl-loslagos", "nombre": "Los Lagos (Puerto Montt)", "lat": -41.47, "lon": -72.94}]},
+   {"id": "cl-austral", "nombre": "Austral", "lugares": [
+    {"id": "cl-aysen", "nombre": "Aysén (Coyhaique)", "lat": -45.57, "lon": -72.07},
+    {"id": "cl-magallanes", "nombre": "Magallanes (Punta Arenas)", "lat": -53.16, "lon": -70.91}]}]},
+  {"id": "uy", "nombre": "Uruguay", "regiones": [
+   {"id": "uy-sur", "nombre": "Sur y costa", "lugares": [
+    {"id": "uy-montevideo", "nombre": "Montevideo", "lat": -34.90, "lon": -56.19},
+    {"id": "uy-canelones", "nombre": "Canelones", "lat": -34.52, "lon": -56.28},
+    {"id": "uy-maldonado", "nombre": "Maldonado (Punta del Este)", "lat": -34.91, "lon": -54.96},
+    {"id": "uy-colonia", "nombre": "Colonia", "lat": -34.47, "lon": -57.84},
+    {"id": "uy-rocha", "nombre": "Rocha", "lat": -34.48, "lon": -54.34}]},
+   {"id": "uy-litoral", "nombre": "Litoral", "lugares": [
+    {"id": "uy-salto", "nombre": "Salto", "lat": -31.38, "lon": -57.96},
+    {"id": "uy-paysandu", "nombre": "Paysandú", "lat": -32.32, "lon": -58.08},
+    {"id": "uy-rionegro", "nombre": "Río Negro (Fray Bentos)", "lat": -33.12, "lon": -58.31}]},
+   {"id": "uy-norte", "nombre": "Norte", "lugares": [
+    {"id": "uy-rivera", "nombre": "Rivera", "lat": -30.90, "lon": -55.54},
+    {"id": "uy-tacuarembo", "nombre": "Tacuarembó", "lat": -31.71, "lon": -55.98}]}]},
+  {"id": "py", "nombre": "Paraguay", "regiones": [
+   {"id": "py-oriental", "nombre": "Región Oriental", "lugares": [
+    {"id": "py-central", "nombre": "Central (Asunción)", "lat": -25.29, "lon": -57.65},
+    {"id": "py-altoparana", "nombre": "Alto Paraná (Ciudad del Este)", "lat": -25.51, "lon": -54.61},
+    {"id": "py-itapua", "nombre": "Itapúa (Encarnación)", "lat": -27.33, "lon": -55.87},
+    {"id": "py-caaguazu", "nombre": "Caaguazú (Coronel Oviedo)", "lat": -25.45, "lon": -56.44}]},
+   {"id": "py-occidental", "nombre": "Región Occidental (Chaco)", "lugares": [
+    {"id": "py-hayes", "nombre": "Presidente Hayes (Villa Hayes)", "lat": -25.09, "lon": -57.52},
+    {"id": "py-boqueron", "nombre": "Boquerón (Filadelfia)", "lat": -22.35, "lon": -60.03}]}]},
+  {"id": "bo", "nombre": "Bolivia", "regiones": [
+   {"id": "bo-altiplano", "nombre": "Altiplano", "lugares": [
+    {"id": "bo-lapaz", "nombre": "La Paz", "lat": -16.49, "lon": -68.15},
+    {"id": "bo-oruro", "nombre": "Oruro", "lat": -17.97, "lon": -67.11},
+    {"id": "bo-potosi", "nombre": "Potosí", "lat": -19.58, "lon": -65.75}]},
+   {"id": "bo-valles", "nombre": "Valles", "lugares": [
+    {"id": "bo-cochabamba", "nombre": "Cochabamba", "lat": -17.39, "lon": -66.16},
+    {"id": "bo-chuquisaca", "nombre": "Chuquisaca (Sucre)", "lat": -19.03, "lon": -65.26},
+    {"id": "bo-tarija", "nombre": "Tarija", "lat": -21.53, "lon": -64.73}]},
+   {"id": "bo-llanos", "nombre": "Llanos", "lugares": [
+    {"id": "bo-santacruz", "nombre": "Santa Cruz de la Sierra", "lat": -17.78, "lon": -63.18},
+    {"id": "bo-beni", "nombre": "Beni (Trinidad)", "lat": -14.83, "lon": -64.90},
+    {"id": "bo-pando", "nombre": "Pando (Cobija)", "lat": -11.03, "lon": -68.77}]}]},
+  {"id": "br", "nombre": "Brasil", "regiones": [
+   {"id": "br-sur", "nombre": "Sur", "lugares": [
+    {"id": "br-rs", "nombre": "Rio Grande do Sul (Porto Alegre)", "lat": -30.03, "lon": -51.23},
+    {"id": "br-sc", "nombre": "Santa Catarina (Florianópolis)", "lat": -27.60, "lon": -48.55},
+    {"id": "br-pr", "nombre": "Paraná (Curitiba)", "lat": -25.43, "lon": -49.27}]},
+   {"id": "br-sudeste", "nombre": "Sudeste", "lugares": [
+    {"id": "br-sp", "nombre": "São Paulo", "lat": -23.55, "lon": -46.63},
+    {"id": "br-rj", "nombre": "Rio de Janeiro", "lat": -22.91, "lon": -43.17}]},
+   {"id": "br-centrooeste", "nombre": "Centro-Oeste", "lugares": [
+    {"id": "br-ms", "nombre": "Mato Grosso do Sul (Campo Grande)", "lat": -20.47, "lon": -54.62}]}]}
+ ]
+}

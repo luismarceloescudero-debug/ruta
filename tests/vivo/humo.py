@@ -30,13 +30,15 @@ def main():
         ctx.route("**/*", ruta)
         pag = ctx.new_page()
         pag.goto(a.url)
-        pag.wait_for_selector("[data-testid=total]")
+        pag.wait_for_selector("button.principal")
         if a.sw == "con":
             pag.evaluate("navigator.serviceWorker.ready.then(() => true)")
             pag.reload()
-            pag.wait_for_selector("[data-testid=total]")
+            pag.wait_for_selector("button.principal")
             if not pag.evaluate("!!navigator.serviceWorker.controller"):
                 fallas.append("con SW: la pagina no quedo controlada por el service worker")
+        pag.click("button.principal")
+        pag.wait_for_selector("[data-testid=total-confort]")
         # todo enlace externo del DOM: host de la lista
         hrefs = pag.eval_on_selector_all("a[href]", "els => els.map(e => e.href)")
         for h in hrefs:
@@ -48,7 +50,7 @@ def main():
         antes = pag.url
         try:
             with ctx.expect_page(timeout=5000) as nueva:
-                pag.click("a.reservar")
+                pag.locator("a.reservar").first.click()
             destino = nueva.value.url
         except Exception as e:  # sin pagina nueva = el boton navego el propio sitio o no hizo nada
             destino = ""

@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["src/nucleo.js", "src/enlaces.js", "worker/index.js"]
+  "include": ["src/nucleo.js", "src/enlaces.js", "src/geo.js", "src/presupuesto.js", "src/clima.js", "worker/index.js"]
 }

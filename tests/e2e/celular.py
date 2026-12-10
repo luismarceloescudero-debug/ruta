@@ -17,8 +17,11 @@ JS_OBS = """() => new Promise(res => {
   new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) o.cls += e.value; }).observe({type: 'layout-shift', buffered: true});
   setTimeout(() => res(o), 2500);
 })"""
-with sync_playwright() as p:
-    nav = p.chromium.launch()
+CORRIDAS = 3  # el emulador de CPU lenta es ruidoso: se usa la MEDIANA de varias cargas, como en el torneo
+
+
+def cargar(nav, a, ultima):
+    """Una carga en celular lento. En la ultima tambien se arman los 3 presupuestos y se miden los botones."""
     ctx = nav.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
     pag = ctx.new_page()
     pag.on("console", lambda m: errores.append(m.text) if m.type == "error" else None)
@@ -29,11 +32,30 @@ with sync_playwright() as p:
     cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150, "downloadThroughput": 1.6 * 1024 * 1024 / 8, "uploadThroughput": 750 * 1024 / 8})
     pag.goto(a.url, wait_until="load")
     m = pag.evaluate(JS_OBS)
-    chicos = pag.evaluate("""() => [...document.querySelectorAll('a[href], button, select, input, summary, [role=button]')]
-      .filter(e => e.offsetParent !== null).map(e => ({t: e.tagName + (e.className ? '.' + e.className : ''), txt: (e.innerText || e.getAttribute('aria-label') || '').slice(0, 20), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height)}))
-      .filter(x => x.w < 44 || x.h < 44)""")
+    chicos = []
+    if ultima:
+        pag.click("button.principal")
+        pag.wait_for_selector("[data-testid=total-confort]")
+        pag.evaluate("document.querySelectorAll('.desglose').forEach(d => { d.open = true; })")
+        pag.wait_for_timeout(1500)
+        chicos = pag.evaluate("""() => [...document.querySelectorAll('a[href], button, select, input, summary, [role=button]')]
+          .filter(e => e.offsetParent !== null).map(e => ({t: e.tagName + (e.className ? '.' + e.className : ''), txt: (e.innerText || e.getAttribute('aria-label') || '').slice(0, 20), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height)}))
+          .filter(x => x.w < 44 || x.h < 44)""")
+    ctx.close()
+    return m, chicos
+
+
+with sync_playwright() as p:
+    nav = p.chromium.launch()
+    medidas = []
+    for i in range(CORRIDAS):
+        m, chicos = cargar(nav, a, i == CORRIDAS - 1)
+        medidas.append(m)
     nav.close()
-print(f"LCP {m['lcp']:.0f} ms (tope 2500) | CLS {m['cls']:.3f} (tope 0,1) | tactiles chicos {len(chicos)} | errores de consola {len(errores)}")
+lcps = sorted(x["lcp"] for x in medidas)
+m = {"lcp": lcps[len(lcps) // 2], "cls": max(x["cls"] for x in medidas)}
+print("LCP de cada corrida:", ", ".join(f"{x:.0f}" for x in lcps), "ms")
+print(f"LCP mediana {m['lcp']:.0f} ms (tope 2500) | CLS {m['cls']:.3f} (tope 0,1) | tactiles chicos {len(chicos)} | errores de consola {len(errores)}")
 if m["lcp"] > 2500:
     fallas.append("LCP pasa el tope")
 if m["cls"] > 0.1:
