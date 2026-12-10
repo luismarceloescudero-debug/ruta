@@ -14,7 +14,9 @@ ap.add_argument("--esperado")
 a = ap.parse_args()
 esperado = a.esperado or subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 try:
-    with urllib.request.urlopen(a.url.rstrip("/") + "/version", timeout=20) as r:
+    # Cloudflare corta el cliente por defecto de Python (403): se identifica como lo que es
+    pedido = urllib.request.Request(a.url.rstrip("/") + "/version", headers={"User-Agent": "ruta-prueba-en-vivo/1.0"})
+    with urllib.request.urlopen(pedido, timeout=20) as r:
         vivo = json.load(r).get("huella")
 except Exception as e:
     print(f"FALLA no se pudo leer {a.url}/version: {e}")
