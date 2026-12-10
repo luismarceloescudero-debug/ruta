@@ -16,7 +16,9 @@ Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del due�
 - **Repo público CREADO** (10/12/2026): https://github.com/luismarceloescudero-debug/ruta (MIT). Se subió la rama limpia `publicar`
   como `main` (autor noreply; P19 en verde sobre ese clon: 0 correos personales, 0 nombre propio, 0 textos de datos reales).
   La rama `worktree-fase-t-0` conserva la historia vieja con el correo del dueño: **NO subirla ni subir la etiqueta `inicio-fase-t`**.
-  CI en GitHub: el job `puertas` pasa entero; `desplegar` falla hasta que existan los secretos de Cloudflare (esperado).
+  **EN VIVO desde el 10/12/2026: https://ruta.mescudero.workers.dev** (secretos de Cloudflare cargados por el dueño; variable
+  `RUTA_URL` del repo). La CI pasa entera: puertas → deploy con `--var COMMIT:<sha>` → `version.py` y `humo.py` contra lo vivo.
+  Ojo: Cloudflare da 403 al cliente por defecto de Python (por eso `version.py` se identifica). El token vence el 10/12/2027.
   Para sumar cambios al repo público: clon limpio (`git clone --no-tags`), copiar los archivos, commit con identidad noreply.
 
 ## Dónde está el código (rama `worktree-fase-t-0`, worktree `.claude/worktrees/fase-t-0`)
