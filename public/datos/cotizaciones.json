@@ -1,12 +1,14 @@
 {
  "USD": {
-  "valor": "1450.5",
+  "valor": "1628",
   "fecha": "2026-12-10",
-  "fuente": "dato de ejemplo"
+  "fuente": "BCRA, Estadísticas Cambiarias v1.0 (tipo de cotización, pesos por unidad)",
+  "nivel": "publicado"
  },
  "CLP": {
-  "valor": "1.55",
+  "valor": "1.566077",
   "fecha": "2026-12-10",
-  "fuente": "dato de ejemplo"
+  "fuente": "BCRA, Estadísticas Cambiarias v1.0 (tipo de cotización, pesos por unidad)",
+  "nivel": "publicado"
  }
 }

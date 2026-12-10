@@ -8,12 +8,13 @@ Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del due�
   sin build)**: 9,33 contra 7,22 (Rust/WASM) y 6,83 (TS+Preact). Los tres dan 0 diferencias en 10.012 casos y las 3 cifras de control.
   Contra c2 es empate técnico (depende de UNA muestra). **El dueño decide**: c1 (regla) o c2. Los perdedores siguen en `torneo/`
   (no se borran hasta su OK).
-- **Fase 0 (esqueleto): HECHA y en vivo.** Después el dueño pidió la app de verdad (D14); **construida en esta rama, probada en
-  local, NO publicada: espera el visto bueno del dueño sobre las capturas** (`python -X utf8 tools/capturas.py`). Contenido: portada
-  SVG con cielo por hora y clima, formulario (origen, país→región→provincia con Argentina y 5 limítrofes, horas de manejo,
-  personas, presupuesto, calendario de rango), motor `src/presupuesto.js` (3 niveles, tarifas SUPUESTAS de demostración,
-  noches de paso por horas de manejo, frontera), resultados con rango y mapa, tema claro/oscuro. Puertas: 20 de 24 verdes;
-  rojas P15 (se cierra al final), P18, P19 (solo la historia vieja) y H1.
+- **Fase 0 (esqueleto): HECHA. App completa PUBLICADA el 10/12/2026** (commit publico d86d665, rama de trabajo `worktree-dibujo-ruta`
+  010f119): el dueño vio las capturas y dijo «Sí, publicá». Portada de un valle entre dos montañas (ruta en perspectiva, dos
+  autos, cadena de montañas al fondo con sol y luna que salen y se ponen detrás), cielo por hora y clima, formulario (origen,
+  país→región→provincia con Argentina y 5 limítrofes, horas de manejo, personas, presupuesto, calendario de rango), motor
+  `src/presupuesto.js` (3 niveles, tarifas SUPUESTAS de demostración), resultados con rango y mapa, tema claro/oscuro.
+  Puertas: 20 de 24 verdes; rojas P08 (se cierra al desplegar), P15 (cierre), P18 (Semgrep sin ficha) y P19 (solo la historia vieja
+  de la rama; 0 fallas en el clon publico). P09: LCP mediana 1,5–2,2 s con la PC cargada (tope 2,5 s): variable.
 - **Mapa: HOY es una línea recta estimada sobre fondo liso, NO un mapa real (D15).** Para calles y ruta por camino hace falta
   decisión del dueño. Recomendado: base PMTiles de OpenStreetMap recortada a Argentina y limítrofes (funciona sin internet,
   descarga única de tamaño NO verificado) alojada en R2 de Cloudflare + ruta por camino con OpenRouteService (cuenta gratis,
@@ -28,6 +29,14 @@ Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del due�
   `RUTA_URL` del repo). La CI pasa entera: puertas → deploy con `--var COMMIT:<sha>` → `version.py` y `humo.py` contra lo vivo.
   Ojo: Cloudflare da 403 al cliente por defecto de Python (por eso `version.py` se identifica). El token vence el 10/12/2027.
   Para sumar cambios al repo público: clon limpio (`git clone --no-tags`), copiar los archivos, commit con identidad noreply.
+
+## Fase 1 (presupuesto completo): HECHA EN LOCAL, falta visto bueno (10/12/2026)
+
+Rama `claude/fase-1-presupuesto-7274a1` (base `f5bea7d`). Spec: `docs/specs/fase-1-presupuesto.md` (F1-F13). Agrega vehículo con
+consumo (`src/tarifas.js`), temporada por noche, inflación como fila propia (`src/inflacion.js`), probabilidad de entrar
+(`src/riesgo.js`), aviso de cotización vieja (`src/cotizacion.js`) y datos reales del BCRA (`tools/traer_datos.py`). Sin vehículo ni
+fecha da los mismos importes de la fase 0. Oráculo y cifras de control exactas. **Falta**: visto bueno del dueño (capturas en
+`evidencia/f1/`) y publicar por clon limpio. Sin hacer: feriados y Semana Santa, precios reales (combustible, alojamiento).
 
 ## Dónde está el código (rama `worktree-fase-t-0`, worktree `.claude/worktrees/fase-t-0`)
 

@@ -28,3 +28,13 @@ del `package.json` y del `package-lock.json`.
 ## Código propio con dependencias
 
 `torneo/c3-wasm/rust` (`ruta_nucleo`) no tiene dependencias de crates.
+
+## Datos de la fase 1 (10/12/2026)
+
+| Dato | Fuente | Licencia y límites | Nivel | Cómo se actualiza / deshace |
+|---|---|---|---|---|
+| Cotizaciones USD y CLP (`public/datos/cotizaciones.json`) | BCRA, Estadísticas Cambiarias v1.0 (`api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones`), probada en vivo el 10/12/2026 | Sin token. Aviso legal del BCRA: uso informativo, citar fuente, **no comercial**; límites de uso sin verificar (ver `02-fuentes-verificadas.md`) | `publicado` | `python -X utf8 tools/traer_datos.py`; si el BCRA falla no pisa nada. Vence a los 3 días (aviso en pantalla) |
+| IPC mensual (`public/datos/ipc.json`) | BCRA, serie «Inflación mensual» (id 27, dato del INDEC), `api.bcra.gob.ar/estadisticas/v4.0/monetarias`, probada en vivo | Igual que arriba | `publicado` (2,2 % al 31/10/2026); la proyección hacia adelante es `supuesto` | Mismo script. Deshacer: volver el archivo del commit anterior |
+| Consumo por vehículo (`src/tarifas.js`) | Valores típicos redondeados, **sin fuente verificada** | Propio | `supuesto` | Cambiar `dl100` |
+| Temporadas y factores 1,30 / 1,00 / 0,85 | Criterio propio, **sin fuente verificada**; no incluye feriados ni Semana Santa | Propio | `supuesto` | Cambiar `temporadaDe` y `PERMIL` |
+| Precio del gasoil (145.000 / 175.000 centavos el litro) | Inventado para la demostración | Propio | `supuesto` | Cambiar `NIVELES` |

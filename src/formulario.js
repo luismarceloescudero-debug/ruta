@@ -2,6 +2,7 @@
 import { h, TEXTO_ERROR } from './ui.js';
 import { sumarDias } from './enlaces.js';
 import { crearCalendario, hoyISO } from './calendario.js';
+import { VEHICULOS, VEHICULO_DEFECTO } from './tarifas.js';
 
 const etiqueta = (l) => `${l.nombre}, ${l.paisNombre}`;
 const TRANSPORTES = [{ id: 'auto', nombre: 'Auto', icono: '🚗', activo: true }, { id: 'micro', nombre: 'Micro', icono: '🚌' }, { id: 'avion', nombre: 'Avión', icono: '✈' }];
@@ -25,6 +26,9 @@ export function crearFormulario({ datos, lugares, alArmar }) {
 
   const transporte = h('div', { class: 'chips', role: 'group', 'aria-label': 'Transporte' }, TRANSPORTES.map((t) =>
     h('button', { type: 'button', 'aria-pressed': String(!!t.activo), disabled: !t.activo, title: t.activo ? '' : 'Pronto' }, `${t.icono} ${t.nombre}`, t.activo ? '' : h('small', null, ' pronto'))));
+
+  const selVehiculo = h('select', { id: 'vehiculo', 'aria-describedby': 'vehiculo-ayuda' }, VEHICULOS.map((v) => h('option', { value: v.id }, v.nombre)));
+  selVehiculo.value = VEHICULO_DEFECTO;
 
   const horas = h('input', { id: 'horas', type: 'range', min: '1', max: '12', step: '1', value: '6', 'aria-describedby': 'horas-ayuda' });
   const horasValor = h('output', { for: 'horas', class: 'valor' }, '6 h');
@@ -55,7 +59,7 @@ export function crearFormulario({ datos, lugares, alArmar }) {
     if (txt !== '' && !/^\d{1,12}$/.test(txt)) { error.textContent = `Presupuesto: ${TEXTO_ERROR.presupuesto_invalido}.`; presupuesto.focus(); return; }
     alArmar({
       origen: o, destino: d, desde: f.desde, hasta: f.hasta,
-      entrada: { origenId: o.id, destinoId: d.id, personas, noches: f.noches, horasManejo: Number(horas.value), presupuesto: txt === '' ? null : Number(txt) * 100 },
+      entrada: { origenId: o.id, destinoId: d.id, personas, noches: f.noches, horasManejo: Number(horas.value), presupuesto: txt === '' ? null : Number(txt) * 100, vehiculoId: selVehiculo.value, desde: f.desde },
     });
   }
 
@@ -65,6 +69,7 @@ export function crearFormulario({ datos, lugares, alArmar }) {
     campo('origen', 'Origen', origen, 'Elegí de la lista: cada lugar usa su capital como punto de salida.'),
     h('fieldset', { class: 'destino' }, h('legend', null, 'Destino'), campo('dest-pais', 'País', selPais), campo('dest-region', 'Región', selRegion), campo('dest-lugar', 'Provincia / departamento', selLugar)),
     h('div', { class: 'campo' }, h('span', { class: 'etiqueta' }, 'Transporte'), transporte),
+    campo('vehiculo', 'Vehículo', selVehiculo, 'Su consumo cambia cuánto combustible lleva el viaje. Son consumos típicos, no medidos.'),
     campo('horas', 'Horas de manejo antes de la primera parada', h('div', { class: 'fila-rango' }, horas, horasValor), 'Cada tanto de manejo hay una noche de paso en el camino. Más horas por día, menos noches de paso.'),
     h('div', { class: 'campo' }, h('label', { for: 'personas' }, 'Personas'), stepper),
     campo('presupuesto', 'Presupuesto (opcional, en pesos)', presupuesto, 'Si lo cargás, te decimos cuál de los 3 presupuestos entra.'),

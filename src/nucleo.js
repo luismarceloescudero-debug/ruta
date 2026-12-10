@@ -15,6 +15,8 @@ export const MONEDAS = /** @type {const} */ (['ARS', 'USD', 'CLP']);
 /** Incertidumbre en centesimos (20 = 20 %). Un par rubro/origen que no esta aca es error. @type {Record<string, Record<string, bigint>>} */
 const INCERT = {
   nafta: { supuesto: 20n, oficial: 5n, web: 10n, manual: 10n },
+  gasoil: { supuesto: 20n, oficial: 5n, web: 10n, manual: 10n },
+  inflacion: { supuesto: 50n, publicado: 30n },
   peajes: { manual: 10n, supuesto: 30n },
   'cruce de frontera': { supuesto: 20n },
   micro: { supuesto: 25n },

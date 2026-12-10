@@ -2,8 +2,19 @@
 import { h, mostrar, plural, nombreCorto } from './ui.js';
 import { urlBooking } from './enlaces.js';
 import { montarMapa } from './mapa.js';
+import { hoyISO } from './calendario.js';
+import { estadoCotizacion } from './cotizacion.js';
+import { FECHA_TARIFAS } from './tarifas.js';
 
 const MONEDAS = ['ARS', 'USD', 'CLP'];
+
+/** Vehiculo, temporada e inflacion de este calculo, en una linea. @param {any} res */
+function detalle(res) {
+  const t = res.temporada, i = res.inflacion;
+  const temporada = t ? `Temporada de las noches en destino: ${t.alta} alta, ${t.media} media, ${t.baja} baja.` : 'Sin fecha: temporada media.';
+  const inflacion = i ? `Inflación esperada: ${i.meses} ${i.meses === 1 ? 'mes' : 'meses'} al ${i.mensual.replace('.', ',')} % mensual.` : 'Sin inflación esperada (salida en el mes de los precios).';
+  return `${res.vehiculo.nombre} · ${plural(res.litros, 'litro', 'litros')} ida y vuelta · ${temporada} ${inflacion}`;
+}
 
 /** @param {{ cotizaciones: any }} o */
 export function crearResultados({ cotizaciones }) {
@@ -13,9 +24,10 @@ export function crearResultados({ cotizaciones }) {
   function tarjeta(p, ctx, i) {
     const m = (c) => mostrar(c, mon, cotizaciones);
     const reservar = urlBooking(`${nombreCorto(ctx.destino.nombre)}, ${ctx.destino.paisNombre}`, ctx.desde, ctx.entrada.noches, ctx.entrada.personas);
+    const prob = p.probEntra === null ? '' : ` · ${p.probEntra} % de probabilidad de entrar`;
     const estado = p.entra === null ? null
-      : p.entra ? h('p', { class: 'estado entra' }, `✔ Entra en tu presupuesto (te sobran ${m(p.diferencia)})`)
-        : h('p', { class: 'estado no-entra' }, `✖ Te pasás por ${m(-p.diferencia)}`);
+      : p.entra ? h('p', { class: 'estado entra', 'data-testid': `estado-${p.id}` }, `✔ Entra con el valor probable (te sobran ${m(p.diferencia)})${prob}`)
+        : h('p', { class: 'estado no-entra', 'data-testid': `estado-${p.id}` }, `✖ Te pasás por ${m(-p.diferencia)}${prob}`);
     const card = h('article', { class: `opcion ${p.id}`, 'data-id': p.id },
       h('header', null, h('span', { class: 'insignia' }, p.nombre), h('span', { class: 'ranking', 'aria-hidden': 'true' }, ['$', '$$', '$$$'][i])),
       h('div', { class: 'total', 'data-testid': `total-${p.id}` }, m(p.total)),
@@ -36,10 +48,12 @@ export function crearResultados({ cotizaciones }) {
       h('h2', null, 'Tus 3 presupuestos'),
       h('p', { class: 'resumen' }, `${nombreCorto(ctx.origen.nombre)} → ${nombreCorto(ctx.destino.nombre)} · ${plural(res.km, 'km', 'km')} estimados por ruta · ${plural(res.horasIda, 'hora', 'horas')} de manejo de ida · `,
         h('strong', null, plural(res.nochesPaso, 'noche de paso', 'noches de paso')), ` · ${plural(ctx.entrada.noches, 'noche', 'noches')} en destino · ${plural(ctx.entrada.personas, 'persona', 'personas')}`),
+      h('p', { class: 'resumen' }, detalle(res)),
       h('div', { class: 'monedas', role: 'group', 'aria-label': 'Moneda' }, MONEDAS.map((k) => h('button', { type: 'button', 'aria-pressed': String(k === mon), onClick: () => { mon = k; pintar(); } }, k))),
       cot ? h('p', { class: 'nota' }, `Cotización ${mon}: ${cot.valor} pesos, del ${cot.fecha} (${cot.fuente}).`) : '',
+      cot && estadoCotizacion(cot, hoyISO()) !== 'vigente' ? h('p', { class: 'aviso', role: 'status' }, '⚠ Esta cotización es vieja o no se puede leer: el valor en esa moneda puede haber cambiado.') : '',
       h('div', { class: 'opciones' }, res.propuestas.map((p, i) => tarjeta(p, ctx, i))),
-      h('p', { class: 'nota' }, 'Todos los importes son supuestos de demostración (kilómetros en línea recta × 1,3). El rango muestra cuánto pueden variar.'),
+      h('p', { class: 'nota' }, `Los precios son supuestos de demostración, puestos al ${FECHA_TARIFAS.split('-').reverse().join('/')} (kilómetros en línea recta × 1,3). El rango muestra cuánto pueden variar; la probabilidad supone que el total se reparte entre el mínimo y el máximo con más peso en el valor probable.`),
       h('section', { class: 'mapa-caja' }, mapaEl,
         h('p', { class: 'nota leyenda' }, h('span', { class: 'punto verde' }), 'Salida ', h('span', { class: 'punto rojo' }), 'Destino ', h('span', { class: 'punto ambar' }), 'Noches de paso · Trazado estimado en línea recta: todavía sin calles.')));
     montarMapa(mapaEl, { origen: ctx.origen, destino: ctx.destino, paradasTramos: res.nochesPaso / 2 + 1 });

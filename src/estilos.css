@@ -173,6 +173,7 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--marca);
 .resultados:empty { display: none; }
 .resumen { margin: 0; color: var(--suave); }
 .resumen strong { color: var(--oro); }
+.aviso { margin: 0; color: var(--aviso); font-weight: 700; }
 .monedas { display: flex; flex-wrap: wrap; gap: 8px; }
 .opciones { display: grid; gap: 14px; }
 .opcion { --c: var(--medio); background: var(--tarjeta); border: 1px solid var(--borde); border-top: 6px solid var(--c); border-radius: 18px; padding: 14px; display: grid; gap: 8px; box-shadow: var(--sombra); animation: aparecer .6s ease both; animation-delay: calc(var(--i, 0) * .14s); transition: transform .2s; }
