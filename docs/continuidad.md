@@ -13,8 +13,11 @@ Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del due�
   P18 (Semgrep no instalado: sin autorización), P19 (solo por la historia vieja, ver abajo), H1 (visto bueno del dueño).
 - P07/P08/P10/P11 corren contra `tools/servir-worker.mjs` (corre `worker/index.js` de verdad con `dist/`, sin instalar wrangler,
   `node tools/servir-worker.mjs 8787`). Contra Cloudflare real falta el token y el dominio (guía en `docs/guia-dueno-cloudflare.md`).
-- **Repo público: sin crear.** Rama local `publicar` = UN commit limpio del árbol final, autor noreply, verificada: 0 correos
-  personales, 0 nombre propio, 0 textos de los datos reales. La rama `worktree-fase-t-0` conserva la historia vieja (NO subirla).
+- **Repo público CREADO** (10/12/2026): https://github.com/luismarceloescudero-debug/ruta (MIT). Se subió la rama limpia `publicar`
+  como `main` (autor noreply; P19 en verde sobre ese clon: 0 correos personales, 0 nombre propio, 0 textos de datos reales).
+  La rama `worktree-fase-t-0` conserva la historia vieja con el correo del dueño: **NO subirla ni subir la etiqueta `inicio-fase-t`**.
+  CI en GitHub: el job `puertas` pasa entero; `desplegar` falla hasta que existan los secretos de Cloudflare (esperado).
+  Para sumar cambios al repo público: clon limpio (`git clone --no-tags`), copiar los archivos, commit con identidad noreply.
 
 ## Dónde está el código (rama `worktree-fase-t-0`, worktree `.claude/worktrees/fase-t-0`)
 
@@ -31,8 +34,7 @@ Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del due�
 ## Lo que falta (en este orden)
 
 1. **El dueño**: ver las capturas (celular y compu) y dar el visto bueno (H1); elegir c1 o c2.
-2. **Subir el repo público** desde la rama `publicar` (no desde la vieja): `gh repo create luismarceloescudero-debug/ruta --public`
-   y push de `publicar` como `main`. Recién ahí el dueño hace la guía parte A (token de Cloudflare, secretos en GitHub).
+2. **El dueño hace la guía parte A** (token de Cloudflare y los dos secretos en el repo ya creado).
 3. Con el token: CI despliega a `*.workers.dev`; verificar P07 y P08 contra la URL real (`RUTA_URL`); después dominio (guía parte B).
 4. P18: pedir ficha de Semgrep al dueño (o dejar la puerta en rojo con motivo). P09: axe-core y Lighthouse no están autorizados.
 5. Fase 1 en adelante (datos reales con fuente y nivel; P21 y P22 hoy marcadas «NO APLICA» en `puerta.json`).
