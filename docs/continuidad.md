@@ -38,6 +38,18 @@ consumo (`src/tarifas.js`), temporada por noche, inflación como fila propia (`s
 fecha da los mismos importes de la fase 0. Oráculo y cifras de control exactas. **Falta**: visto bueno del dueño (capturas en
 `evidencia/f1/`) y publicar por clon limpio. Sin hacer: feriados y Semana Santa, precios reales (combustible, alojamiento).
 
+## Fase 3 (lugares): HECHA en local, publicada con el visto bueno del dueño del 11/12/2026
+
+Pantalla **Lugares** (botón en la barra): pestañas **Lugares** (con nombre) y **Para investigar** (pistas: reels, reseñas, cualquier enlace https
+o una nota); niveles región → provincia (si algún lugar la trae) → tipo, migas de pan, botón **Solo Tips** (D4, D6); «Ya lo investigué» pasa una
+pista a lugar; agregar pista a mano; cargar un archivo `.json` (forma de ruta-2027 o `{fuente, nivel, lugares}`), todo en `localStorage` y sin red.
+Código: `src/catalogo.js` (modelo, importador sin pérdida, árbol), `src/lugares.js` + `src/lugares-edicion.js` + `src/lugares.css`; spec
+`docs/specs/fase-3-lugares.md` (L1 a L16); importador `node tools/importar-lugares.mjs privado/datos-reales/d1-lugares.json --esperar 79`
+(79 de 79, 0 descartados; P03 lo usa). Capturas: `python -X utf8 tools/capturas_lugares.py --url <url> [--real privado/catalogo-real.json]`.
+Decisión del dueño: los reels **no son lugares**; los lugares reales vendrán de **OpenStreetMap** (D17, fase propia, 418 MB, ODbL) y falta
+ponerle nombre a las 79 pistas (D18: leer la base D1 o exportar la colección). Color por rol y contrastes ≥ 4,5 medidos.
+Choca con otras fases en: `index.html`, `src/main.js` (barra Armar/Lugares), `src/enlaces.js` (`safeUrl(u, null)`).
+
 ## Dónde está el código (rama `worktree-fase-t-0`, worktree `.claude/worktrees/fase-t-0`)
 
 | Qué | Dónde |

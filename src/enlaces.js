@@ -1,11 +1,12 @@
-// Enlaces externos: el UNICO camino es safeUrl (https y host de la lista, o subdominio).
+// Enlaces externos: el UNICO camino es safeUrl (https y host de la lista, o subdominio; con hosts = null, cualquier host https).
 const HOSTS_OK = ['booking.com', 'airbnb.com.ar', 'wa.me', 'mail.google.com', 'instagram.com'];
 
-/** @param {string} u @param {string[]} [hosts] @returns {string | null} */
+/** @param {string} u @param {string[] | null} [hosts] null = cualquier host (solo para enlaces que carga el dueño). @returns {string | null} */
 export function safeUrl(u, hosts = HOSTS_OK) {
   let url;
   try { url = new URL(u); } catch { return null; }
   if (url.protocol !== 'https:' || url.username || url.password) return null;
+  if (hosts === null) return url.hostname.includes('.') ? url.toString() : null;
   return hosts.some((h) => url.hostname === h || url.hostname.endsWith('.' + h)) ? url.toString() : null;
 }
 

@@ -3,6 +3,7 @@
 // esperada. En la CI publica (variable CI) esos datos no existen y la puerta se saltea diciendolo; en la PC del dueño no.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { importar } from '../src/catalogo.js';
 
 const dir = process.argv[2];
 if (!existsSync(dir)) {
@@ -17,6 +18,9 @@ const lugares = leer('d1-lugares.json');
 esperar('lugares', lugares.length, 79);
 const malosL = lugares.filter((l) => typeof l.tipo !== 'string' || typeof l.region !== 'string' || typeof l.precio !== 'string');
 if (malosL.length) fallas.push(`${malosL.length} lugares con forma rara`);
+const imp = importar(lugares, { fuente: 'ruta-2027', nivel: 'reel' });
+console.log(`importador: ${imp.lugares.length} lugares, ${imp.descartados} descartados, ${imp.lugares.filter((l) => l.problemas.length).length} con problemas`);
+if (imp.lugares.length + imp.descartados !== lugares.length || imp.descartados || imp.lugares.some((l) => l.problemas.length)) fallas.push('el importador de lugares perdio o marco datos');
 
 const est = leer('estaciones-patagonia.json');
 esperar('estaciones', est.e.length, 1646);

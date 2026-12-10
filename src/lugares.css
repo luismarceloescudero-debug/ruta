@@ -1,0 +1,99 @@
+/* Pantalla Lugares (fase 3). Color por ROL, no todo blanco: cada tipo tiene su tono (texto fuerte sobre fondo suave del mismo tono),
+   el precio y los enlaces tienen el suyo, y la certeza del dato se lee en el sello. Sin estilos en linea (CSP del Worker). */
+.vista-lugares {
+  display: none;
+  --t-gas: #a73a06; --t-gas-bg: #ffe6d1; --t-alo: #1a47c4; --t-alo-bg: #dce7ff; --t-nat: #14602f; --t-nat-bg: #d6f3e0;
+  --t-exp: #7421ba; --t-exp-bg: #f0e1ff; --t-tip: #7d5100; --t-tip-bg: #ffeeb8;
+  --precio: #0a6347; --texto2: #3d4863; --borde2: #b9b1dc; --enlace: #3b25c9; --tc: var(--marca); --tb: var(--tarjeta2);
+}
+:root[data-tema="oscuro"] .vista-lugares {
+  --t-gas: #ffbd90; --t-gas-bg: #44240f; --t-alo: #a3c6ff; --t-alo-bg: #132c5c; --t-nat: #94eeb4; --t-nat-bg: #10361f;
+  --t-exp: #e0bfff; --t-exp-bg: #331a60; --t-tip: #ffe47f; --t-tip-bg: #3d3009;
+  --precio: #72f2c1; --texto2: #b9c4e3; --borde2: #4b5a94; --enlace: #9fd8ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .vista-lugares {
+    --t-gas: #ffbd90; --t-gas-bg: #44240f; --t-alo: #a3c6ff; --t-alo-bg: #132c5c; --t-nat: #94eeb4; --t-nat-bg: #10361f;
+    --t-exp: #e0bfff; --t-exp-bg: #331a60; --t-tip: #ffe47f; --t-tip-bg: #3d3009;
+    --precio: #72f2c1; --texto2: #b9c4e3; --borde2: #4b5a94; --enlace: #9fd8ff;
+  }
+}
+body[data-vista="lugares"] .vista-lugares { display: block; }
+[data-tipo="gastronomia"] { --tc: var(--t-gas); --tb: var(--t-gas-bg); }
+[data-tipo="alojamiento"] { --tc: var(--t-alo); --tb: var(--t-alo-bg); }
+[data-tipo="naturaleza"] { --tc: var(--t-nat); --tb: var(--t-nat-bg); }
+[data-tipo="experiencia"] { --tc: var(--t-exp); --tb: var(--t-exp-bg); }
+[data-tipo="tip"] { --tc: var(--t-tip); --tb: var(--t-tip-bg); }
+
+/* Barra de arriba: en esta pantalla es una superficie con color propio, no un degradado con letras blancas. */
+body[data-vista="lugares"] .portada, body[data-vista="lugares"] .cuerpo-armar { display: none; }
+body[data-vista="lugares"] .barra { position: static; background: var(--tarjeta); border-bottom: 1px solid var(--borde); box-shadow: 0 6px 18px rgba(60, 40, 140, .08); }
+body[data-vista="lugares"] .logo { color: var(--marca); text-shadow: none; }
+.barra .acciones { display: flex; gap: 8px; }
+body[data-vista="lugares"] .barra .ir, body[data-vista="lugares"] .barra .tema { background: var(--tarjeta2); color: var(--texto); border-color: var(--borde2); backdrop-filter: none; }
+body[data-vista="lugares"] .barra .ir[aria-pressed="true"] { background: var(--marca); color: var(--marca-texto); border-color: var(--marca); font-weight: 800; }
+
+.vista-lugares .cuerpo { padding-top: 16px; }
+.vista-lugares h2 { background: none; color: var(--marca); -webkit-background-clip: border-box; background-clip: border-box; font-size: 1.7rem; letter-spacing: -.01em; }
+.vista-lugares .nota, .vista-lugares .ayuda, .certeza { color: var(--texto2); }
+.herramientas { display: grid; gap: 10px; margin-top: 10px; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vista-lugares button[aria-pressed="true"] { background: var(--marca); color: var(--marca-texto); border-color: var(--marca); }
+.vista-lugares .filtro[aria-pressed="true"] { background: var(--t-tip-bg); color: var(--t-tip); border-color: var(--t-tip); box-shadow: inset 0 0 0 1px var(--t-tip); }
+.filtro { justify-self: start; }
+.vista-lugares .filtro::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--t-tip); }
+
+/* Migas */
+.migas ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.migas li + li::before { content: "›"; color: var(--marca); margin-right: 4px; font-weight: 800; }
+.migas button { padding: 4px 10px; background: var(--tarjeta2); color: var(--enlace); border-color: var(--borde2); font-weight: 600; }
+.migas [aria-current="page"] { font-weight: 800; padding: 4px 8px; display: inline-block; min-height: 44px; line-height: 36px; color: var(--texto); border-bottom: 3px solid var(--marca2); }
+
+/* Niveles: cada tipo con su tono; las regiones con el tono de la marca */
+.titulo-nivel { margin: 0 0 12px; font-size: 1.15rem; color: var(--texto); }
+.niveles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.nivel { flex-direction: column; align-items: flex-start; min-height: 76px; padding: 12px 14px; text-align: left; background: var(--tb); border: 1px solid var(--borde2); border-top: 4px solid var(--tc); transition: transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s, background .2s; }
+.nivel:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(60, 40, 140, .18); }
+.nivel-nombre { font-weight: 800; font-size: 1.05rem; color: var(--tc); }
+.nivel-n { color: var(--texto2); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.nivel:not([data-tipo]) .nivel-nombre { color: var(--marca); }
+
+/* Tarjetas de lugares y pistas */
+.lista { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.lugar { background: var(--tarjeta2); border: 1px solid var(--borde2); border-top: 5px solid var(--tc); border-radius: 14px; padding: 12px 14px 14px; display: grid; gap: 6px; align-content: start; }
+.lugar[data-estado="pista"] { border: 2px dashed var(--borde2); border-top: 5px solid var(--tc); }
+.lugar.revisar { border-color: var(--error); border-top-color: var(--error); }
+.lugar h3 { margin: 0; font-size: 1.05rem; color: var(--texto); }
+.tipo { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--tb); color: var(--tc); font-weight: 800; font-size: .8125rem; border: 1px solid var(--tc); }
+.tipo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.precio { margin: 0; font-weight: 800; font-size: 1.25rem; color: var(--precio); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.precio.sin_precio, .precio.no_entendido { font-weight: 600; font-size: .95rem; color: var(--t-tip); }
+.certeza { margin: 0; font-size: .8125rem; overflow-wrap: anywhere; }
+.sello { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 800; border: 1px solid currentColor; background: var(--tarjeta); color: var(--texto); }
+.sello[data-nivel="supuesto"] { background: var(--t-tip-bg); color: var(--t-tip); }
+.sello[data-nivel="reel"] { background: var(--t-alo-bg); color: var(--t-alo); }
+.sello[data-nivel="manual"] { background: var(--t-exp-bg); color: var(--t-exp); }
+.sello[data-nivel="publicado"], .sello[data-nivel="confirmado"] { background: var(--t-nat-bg); color: var(--t-nat); }
+.sello[data-nivel="pista"] { background: transparent; color: var(--texto); border-style: dashed; }
+.resumen { margin: 6px 0 0; font-weight: 800; color: var(--precio); }
+.enlaces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 16px; }
+.enlaces a { color: var(--enlace); font-weight: 800; display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.enlaces a:hover { color: var(--marca); }
+
+/* Formularios */
+.investigue { margin-top: 6px; border-top: 1px dashed var(--borde2); }
+.investigue summary, .cargar summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; color: var(--enlace); }
+.investigue > * + *, .cargar > * + * { margin-top: 10px; }
+.campo { display: grid; gap: 4px; }
+.campo label { font-weight: 700; font-size: .9rem; color: var(--texto2); }
+.campo input, .campo select { min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borde2); background: var(--tarjeta); color: var(--texto); width: 100%; }
+.archivo { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.archivo:focus-visible + .cta, label.cta:has(+ .archivo:focus-visible) { outline: 3px solid var(--marca2); outline-offset: 2px; }
+
+/* Movimiento: lo que aparece al cambiar de nivel entra escalonado; al volver a pintar, vuelve a entrar. Respeta «reducir movimiento». */
+@keyframes entra { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes baja { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.niveles > *, .lista > * { animation: entra .5s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(min(var(--i, 0), 10) * 55ms); }
+.titulo-nivel, .migas { animation: baja .35s cubic-bezier(.16, 1, .3, 1) both; }
+.vista-lugares button { transition: background .25s, color .25s, border-color .25s, transform .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s; }
+@media (max-width: 480px) { .niveles { grid-template-columns: 1fr 1fr; } .lista { grid-template-columns: 1fr; } }

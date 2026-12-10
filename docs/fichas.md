@@ -25,6 +25,18 @@ del `package.json` y del `package-lock.json`.
 | pmtiles (go-pmtiles, binario) | — | BSD-3-Clause | https://github.com/protomaps/go-pmtiles | Pendiente (F4), fase 2 |
 | wrangler (Cloudflare) | última, vía `npx` | MIT o Apache-2.0 | https://github.com/cloudflare/workers-sdk | **Solo en la CI de GitHub, no se instala en la PC.** Publica el Worker con `wrangler deploy`. Ficha para que el dueño la confirme: sin su OK no se activa el despliegue (faltan además el token y el dominio). |
 
+## Datos de lugares y pistas (fase 3)
+
+| Dato | Origen | Nivel de certeza | Dónde vive | Costo / salida |
+|---|---|---|---|---|
+| 28 lugares y pistas de **demostración** | Inventados por `tools/datos_catalogo_demo.py` (enlaces a `example.com` y videos de ejemplo) | `supuesto` | `public/datos/catalogo.json` (repo público) | 0. Se borra el archivo |
+| 79 pistas de **ruta-2027** (guardadas desde reels) | `privado/datos-reales/d1-lugares.json`, que el dueño trajo de ruta-2027. Solo `tipo`, `region` y `precio` en texto; **sin nombre ni enlace** | `reel` (lo dijo el reel, sin segunda fuente) | `privado/` (ignorado por git) o el equipo del dueño (`localStorage`, claves `ruta.catalogo.v1`, `ruta.pistas.v1`, `ruta.promovidos.v1`) | 0. Borrar `privado/catalogo-real.json` y las claves |
+| Pistas y lugares cargados a mano | El dueño, en la pantalla Lugares | `manual` | `localStorage` del equipo | 0 |
+
+Sin dependencias nuevas. Los enlaces de pistas aceptan **cualquier host `https`** (sin usuario ni clave) mediante `safeUrl(url, null)`: lo carga el
+dueño, se abre con `rel="noopener noreferrer"` y nunca se usa para Reservar (que sigue con lista blanca). **No** se hace scraping de
+Instagram, YouTube ni ningún sitio. Lugares reales con nombre: fase aparte, desde OpenStreetMap (ODbL), con su propia ficha.
+
 ## Código propio con dependencias
 
 `torneo/c3-wasm/rust` (`ruta_nucleo`) no tiene dependencias de crates.

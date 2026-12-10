@@ -6,6 +6,7 @@ import { TEXTO_ERROR } from './ui.js';
 import { crearPortada } from './portada.js';
 import { crearFormulario } from './formulario.js';
 import { crearResultados } from './resultados.js';
+import { crearLugares } from './lugares.js';
 import { temaInicial, aplicarTema } from './tema.js';
 
 const json = (n) => fetch(`./datos/${n}.json`).then((r) => { if (!r.ok) throw new Error(`No se pudo leer ${n}`); return r.json(); });
@@ -19,7 +20,7 @@ function botonTema() {
   return b;
 }
 
-Promise.all([json('lugares'), json('cotizaciones'), json('ipc')]).then(([datos, cotizaciones, ipc]) => {
+Promise.all([json('lugares'), json('cotizaciones'), json('ipc'), json('catalogo')]).then(([datos, cotizaciones, ipc, catalogo]) => {
   const lugares = aplanar(datos);
   const resultados = crearResultados({ cotizaciones });
   const error = h('p', { class: 'error', role: 'alert' });
@@ -32,9 +33,13 @@ Promise.all([json('lugares'), json('cotizaciones'), json('ipc')]).then(([datos, 
     },
   });
   const irAlFormulario = () => { formulario.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); formulario.querySelector('input')?.focus({ preventScroll: true }); };
+  const lugaresVista = crearLugares({ demo: catalogo });
+  const vista = (v) => { document.body.dataset.vista = v; botones.forEach(([id, b]) => b.setAttribute('aria-pressed', String(id === v))); window.scrollTo(0, 0); };
+  const botones = [['armar', 'Armar'], ['lugares', 'Lugares']].map(([id, texto]) => [id, h('button', { type: 'button', class: 'ir', onClick: () => vista(id) }, texto)]);
+  vista('armar');
   document.getElementById('raiz').replaceChildren(
-    h('header', { class: 'barra' }, h('span', { class: 'logo' }, 'RUTA'), botonTema()),
-    h('main', null, crearPortada({ alIrAlFormulario: irAlFormulario }), h('div', { class: 'cuerpo' }, formulario, error, resultados.el)),
+    h('header', { class: 'barra' }, h('span', { class: 'logo' }, 'RUTA'), h('div', { class: 'acciones' }, ...botones.map(([, b]) => b), botonTema())),
+    h('main', null, crearPortada({ alIrAlFormulario: irAlFormulario }), h('div', { class: 'cuerpo cuerpo-armar' }, formulario, error, resultados.el), lugaresVista.el),
     h('footer', { class: 'pie' }, 'RUTA · presupuestos de escapadas por ruta · datos de demostración'));
 }).catch((err) => { const r = document.getElementById('raiz'); r.textContent = `No se pudo iniciar: ${err.message}`; r.className = 'error'; });
 

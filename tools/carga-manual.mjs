@@ -2,6 +2,7 @@
 // En la fase 0 existen estos tipos de dato: combustible (rubro nafta), alojamiento y cotizacion. Estacion y lugar llegan en
 // las fases 2 y 3: este script los lista como PENDIENTES (no los da por buenos).
 import { total, rango, aMoneda } from '../src/nucleo.js';
+import { importar, construirArbol, promover } from '../src/catalogo.js';
 
 const fallas = [];
 const fila = (rubro, origen, centavos) => ({ nombre: 'x', rubro, origen, sem: 'amarillo', centavos });
@@ -17,6 +18,14 @@ const cotWeb = { USD: { valor: '1500.0', fecha: '2026-12-10', fuente: 'web' } };
 const x = aMoneda(1_500_000, 'ARS', 'USD', cotManual), y = aMoneda(1_500_000, 'ARS', 'USD', cotWeb);
 console.log(`cotizacion: manual ${JSON.stringify(x)} | importada ${JSON.stringify(y)}`);
 if (!('ok' in x) || JSON.stringify(x) !== JSON.stringify(y)) fallas.push('cotizacion manual distinta de la importada');
-console.log('estacion y lugar: PENDIENTES (fases 2 y 3, todavia no existen en la app)');
+// Lugar (fase 3): una pista cargada a mano y la misma importada de un archivo dan el mismo precio y el mismo arbol; pasarla a lugar tambien se puede a mano.
+const crudo = [{ tipo: 'gastronomia', region: 'Cuyo', precio: 'USD 27 por persona', enlace: 'https://www.youtube.com/watch?v=x' }];
+const impo = importar(crudo, { fuente: 'archivo', nivel: 'reel' }), mano = importar(crudo, { fuente: 'cargada a mano', nivel: 'manual', prefijo: 'm' });
+const mismoPrecio = JSON.stringify(impo.lugares[0].precio) === JSON.stringify(mano.lugares[0].precio) && construirArbol(impo.lugares).total === construirArbol(mano.lugares).total;
+const lugar = promover(mano.lugares[0], { nombre: 'Lugar de prueba', enlaces: [] });
+console.log(`lugar: pista manual ${mano.lugares[0].estado}, mismo precio y arbol que importada: ${mismoPrecio}, pasar a lugar a mano: ${'ok' in lugar ? 'aceptado' : 'RECHAZADO'}`);
+if (!mismoPrecio) fallas.push('lugar: la pista manual no da lo mismo que la importada');
+if (!('ok' in lugar)) fallas.push('lugar: no se puede pasar una pista a lugar a mano');
+console.log('estacion: PENDIENTE (fase 2, todavia no existe en la app)');
 for (const f of fallas) console.log('FALLA', f);
 process.exit(fallas.length ? 1 : 0);

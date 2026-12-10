@@ -1,0 +1,219 @@
+{
+ "fuente": "demostración inventada, no es un lugar real",
+ "nivel": "supuesto",
+ "lugares": [
+  {
+   "tipo": "gastronomia",
+   "region": "Cuyo",
+   "provincia": "Mendoza",
+   "precio": "$11.400 menú de bodega",
+   "nombre": "Bodega Piedra Azul (demo)",
+   "enlaces": [
+    "https://example.com/piedra-azul"
+   ]
+  },
+  {
+   "tipo": "gastronomia",
+   "region": "Cuyo",
+   "provincia": "Mendoza",
+   "precio": "$6300 (según una reseña)",
+   "enlaces": [
+    "https://www.instagram.com/reel/DEMO0001/"
+   ]
+  },
+  {
+   "tipo": "gastronomia",
+   "region": "Cuyo",
+   "provincia": "San Juan",
+   "precio": "$ 8.150 parrillada",
+   "enlaces": [
+    "https://www.youtube.com/watch?v=DEMO0002",
+    "https://example.com/resena-parrilla"
+   ],
+   "nota": "reseña de un youtuber: dicen que la carne es muy buena"
+  },
+  {
+   "tipo": "gastronomia",
+   "region": "Cuyo",
+   "precio": "$ 14000.",
+   "enlaces": [
+    "https://www.instagram.com/reel/DEMO0003/"
+   ]
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Cuyo",
+   "provincia": "Mendoza",
+   "precio": "$31.000 cabaña para 2",
+   "nombre": "Cabaña Los Álamos (demo)",
+   "enlaces": [
+    "https://example.com/los-alamos"
+   ]
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Cuyo",
+   "provincia": "San Juan",
+   "precio": "Desde $17.500",
+   "nombre": "Posada del Sol (demo)",
+   "enlaces": [
+    "https://example.com/posada-del-sol"
+   ]
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Cuyo",
+   "provincia": "Mendoza",
+   "precio": ""
+  },
+  {
+   "tipo": "naturaleza",
+   "region": "Cuyo",
+   "provincia": "Mendoza",
+   "precio": "$3.200 la entrada"
+  },
+  {
+   "tipo": "experiencia",
+   "region": "Cuyo",
+   "provincia": "Mendoza",
+   "precio": "USD 70 en bici, USD 95 a caballo",
+   "enlaces": [
+    "https://www.youtube.com/watch?v=DEMO0008"
+   ],
+   "nota": "lo vieron en un video, ver si hay que reservar"
+  },
+  {
+   "tipo": "tip",
+   "region": "Cuyo",
+   "precio": "conviene reservar con 15 días"
+  },
+  {
+   "tipo": "gastronomia",
+   "region": "Patagonia",
+   "provincia": "Neuquén",
+   "precio": "$ 9.700 (según una reseña)",
+   "enlaces": [
+    "https://example.com/blog-patagonia"
+   ]
+  },
+  {
+   "tipo": "gastronomia",
+   "region": "Patagonia",
+   "provincia": "Río Negro",
+   "precio": "$12.800 trucha"
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Patagonia",
+   "provincia": "Neuquén",
+   "precio": "USD 62 la noche con desayuno",
+   "nombre": "Hostería Lago Claro (demo)",
+   "enlaces": [
+    "https://example.com/lago-claro"
+   ]
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Patagonia",
+   "provincia": "Río Negro",
+   "precio": "$44.000 por persona",
+   "enlaces": [
+    "https://www.instagram.com/reel/DEMO0013/"
+   ]
+  },
+  {
+   "tipo": "naturaleza",
+   "region": "Patagonia",
+   "provincia": "Neuquén",
+   "precio": "$2.800 el acceso al lago"
+  },
+  {
+   "tipo": "experiencia",
+   "region": "Patagonia",
+   "provincia": "Neuquén",
+   "precio": "$68.000 travesía en kayak",
+   "enlaces": [
+    "https://www.youtube.com/watch?v=DEMO0015"
+   ],
+   "nota": "travesía de medio día, preguntar la época"
+  },
+  {
+   "tipo": "tip",
+   "region": "Patagonia",
+   "precio": "desde $9.000 el combo de leña",
+   "enlaces": [
+    "https://example.com/nota-lena"
+   ]
+  },
+  {
+   "tipo": "tip",
+   "region": "Patagonia",
+   "provincia": "Neuquén",
+   "precio": "carga nafta antes de cruzar la cordillera"
+  },
+  {
+   "tipo": "gastronomia",
+   "region": "Noroeste",
+   "provincia": "Salta",
+   "precio": "$7.900 empanadas y vino",
+   "nombre": "Casa de Empanadas Norte (demo)"
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Noroeste",
+   "provincia": "Salta",
+   "precio": "Desde USD 40",
+   "enlaces": [
+    "https://www.youtube.com/watch?v=DEMO0019"
+   ]
+  },
+  {
+   "tipo": "naturaleza",
+   "region": "Noroeste",
+   "provincia": "Jujuy",
+   "precio": "$5.500 la entrada",
+   "enlaces": [
+    "https://www.instagram.com/reel/DEMO0020/"
+   ]
+  },
+  {
+   "tipo": "tip",
+   "region": "Noroeste",
+   "precio": "salí temprano: la ruta es de cornisa"
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Chile",
+   "precio": "CLP 52.000 la noche",
+   "nombre": "Hostal Costa Chile (demo)",
+   "enlaces": [
+    "https://example.com/costa-chile"
+   ]
+  },
+  {
+   "tipo": "gastronomia",
+   "region": "Chile",
+   "precio": "CLP 9.800 el almuerzo"
+  },
+  {
+   "tipo": "naturaleza",
+   "region": "Chile",
+   "precio": "CLP 18.500 la entrada"
+  },
+  {
+   "tipo": "tip",
+   "region": "Chile",
+   "precio": "vuelos desde USD 150, hostal desde CLP 24.000"
+  },
+  {
+   "tipo": "alojamiento",
+   "region": "Brasil",
+   "precio": "USD 22 por persona"
+  },
+  {
+   "tipo": "tip",
+   "region": "Otro país",
+   "precio": "desde USD 480"
+  }
+ ]
+}
