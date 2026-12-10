@@ -1,0 +1,179 @@
+[
+ {
+  "id": "sierras",
+  "nombre": "Sierras de ejemplo",
+  "destino": "Villa General Belgrano, Cordoba",
+  "ruta": "cba-vgb",
+  "fecha": "2027-01-08",
+  "noches": 4,
+  "personas": 2,
+  "filas": [
+   {
+    "nombre": "Nafta ida y vuelta",
+    "rubro": "nafta",
+    "origen": "web",
+    "sem": "amarillo",
+    "centavos": 5400000
+   },
+   {
+    "nombre": "Hospedaje 4 noches",
+    "rubro": "alojamiento",
+    "origen": "guardado",
+    "sem": "amarillo",
+    "centavos": 32000000
+   },
+   {
+    "nombre": "Comidas",
+    "rubro": "comida",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 24000000
+   },
+   {
+    "nombre": "Cerveceria",
+    "rubro": "actividades",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 2500000
+   },
+   {
+    "nombre": "Peaje",
+    "rubro": "peajes",
+    "origen": "manual",
+    "sem": "amarillo",
+    "centavos": 1200000
+   }
+  ],
+  "tope": null,
+  "esperado": {
+   "min": 49690000,
+   "prob": 65100000,
+   "max": 80510000
+  }
+ },
+ {
+  "id": "costa",
+  "nombre": "Costa de ejemplo",
+  "destino": "Tandil, Buenos Aires",
+  "ruta": "bsas-tandil",
+  "fecha": "2027-01-15",
+  "noches": 3,
+  "personas": 3,
+  "filas": [
+   {
+    "nombre": "Nafta",
+    "rubro": "nafta",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 9100000
+   },
+   {
+    "nombre": "Peajes",
+    "rubro": "peajes",
+    "origen": "manual",
+    "sem": "amarillo",
+    "centavos": 3300000
+   },
+   {
+    "nombre": "Cabana 3 noches",
+    "rubro": "alojamiento",
+    "origen": "supuesto",
+    "sem": "rojo",
+    "centavos": 41000000
+   },
+   {
+    "nombre": "Comidas",
+    "rubro": "comida",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 27000000
+   },
+   {
+    "nombre": "Excursion",
+    "rubro": "actividades",
+    "origen": "web",
+    "sem": "amarillo",
+    "centavos": 4500000
+   },
+   {
+    "nombre": "Cabalgata",
+    "rubro": "actividades",
+    "origen": "guardado",
+    "sem": "rojo",
+    "centavos": 3800000
+   }
+  ],
+  "tope": 50000000,
+  "esperado": {
+   "min": 61205000,
+   "prob": 88700000,
+   "max": 116195000
+  }
+ },
+ {
+  "id": "cuyo",
+  "nombre": "Cuyo de ejemplo",
+  "destino": "San Rafael, Mendoza",
+  "ruta": "mza-sr",
+  "fecha": "2027-02-05",
+  "noches": 5,
+  "personas": 2,
+  "filas": [
+   {
+    "nombre": "Combustible de ida y vuelta",
+    "rubro": "nafta",
+    "origen": "web",
+    "sem": "amarillo",
+    "centavos": 8800000
+   },
+   {
+    "nombre": "Combustible local",
+    "rubro": "nafta",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 2400000
+   },
+   {
+    "nombre": "Hospedaje 5 noches",
+    "rubro": "alojamiento",
+    "origen": "cotizacion",
+    "sem": "amarillo",
+    "centavos": 39500000
+   },
+   {
+    "nombre": "Comidas",
+    "rubro": "comida",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 31000000
+   },
+   {
+    "nombre": "Rafting",
+    "rubro": "actividades",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 7200000
+   },
+   {
+    "nombre": "Bodega",
+    "rubro": "actividades",
+    "origen": "web",
+    "sem": "amarillo",
+    "centavos": 4100000
+   },
+   {
+    "nombre": "Merienda",
+    "rubro": "actividades",
+    "origen": "supuesto",
+    "sem": "amarillo",
+    "centavos": 1800000
+   }
+  ],
+  "tope": null,
+  "esperado": {
+   "min": 80400000,
+   "prob": 94800000,
+   "max": 109200000
+  }
+ }
+]

@@ -1,0 +1,20 @@
+# Pedidos del dueño (único archivo; puerta P14)
+
+Cada pedido tiene un número D, el texto casi literal y un estado: `abierto`, `en curso`, `hecho`, `descartado` o
+`esperando al dueño`. Los pedidos no viven en ningún otro archivo.
+
+| ID | Pedido (casi literal) | Estado |
+|---|---|---|
+| D1 | «Sin “Para tus fechas”»: planear muestra solo lo que el dueño pidió armar | abierto |
+| D2 | Mapa en blanco: que el mapa siempre tenga ruta y teselas | abierto |
+| D3 | Tope de IA: nada básico depende de IA ni de red | en curso |
+| D4 | Tips ≈ Lugares: Tips como filtro de Lugares | abierto |
+| D5 | Favoritos de presupuestos con aviso si la cuenta cambió | abierto |
+| D6 | Lugares por niveles (región, provincia, tipo, actividades) | abierto |
+| D7 | Ruta sin errores y enlace a la publicación de reserva | en curso |
+| D8 | Contacto (WhatsApp, Gmail, Instagram) sin envío automático | abierto |
+| D9 | Reservar abre la publicación con fechas y personas | en curso |
+| D10 | Cálculos sin errores, con cifras de control exactas | en curso |
+| D11 | Repo público y de código abierto; con y sin red; carga manual de todo dato | en curso |
+| D12 | Búsquedas, precios y recomendaciones verificadas; 3 opciones por presupuesto | esperando al dueño |
+| D13 | Recorte de alcance (sin IA, login, APK ni Reels): elegir alternativa | esperando al dueño |

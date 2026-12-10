@@ -1,0 +1,51 @@
+# Continuidad: RUTA (app nueva que reemplaza a ruta-2027)
+
+Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del dueño: `docs/pedidos.md` (único archivo).
+
+## Estado al 10/12/2026 (noche)
+
+- **Fase T (torneo): HECHA.** Resultado en `docs/03-resultado-torneo.md`. Gana por la regla el **candidato 1 (JS con módulos ES + PWA,
+  sin build)**: 9,33 contra 7,22 (Rust/WASM) y 6,83 (TS+Preact). Los tres dan 0 diferencias en 10.012 casos y las 3 cifras de control.
+  Contra c2 es empate técnico (depende de UNA muestra). **El dueño decide**: c1 (regla) o c2. Los perdedores siguen en `torneo/`
+  (no se borran hasta su OK).
+- **Fase 0 (esqueleto): CONSTRUIDA y probada en local; falta publicarla en vivo.** c1 está promovido a la raíz (`src/`, `public/`,
+  `worker/`, `wrangler.toml`). `puerta.py`: **20 de 24 verdes**. Rojas: P15 (se cierra al final con `evidencia/cierre.md`),
+  P18 (Semgrep no instalado: sin autorización), P19 (solo por la historia vieja, ver abajo), H1 (visto bueno del dueño).
+- P07/P08/P10/P11 corren contra `tools/servir-worker.mjs` (corre `worker/index.js` de verdad con `dist/`, sin instalar wrangler,
+  `node tools/servir-worker.mjs 8787`). Contra Cloudflare real falta el token y el dominio (guía en `docs/guia-dueno-cloudflare.md`).
+- **Repo público: sin crear.** Rama local `publicar` = UN commit limpio del árbol final, autor noreply, verificada: 0 correos
+  personales, 0 nombre propio, 0 textos de los datos reales. La rama `worktree-fase-t-0` conserva la historia vieja (NO subirla).
+
+## Dónde está el código (rama `worktree-fase-t-0`, worktree `.claude/worktrees/fase-t-0`)
+
+| Qué | Dónde |
+|---|---|
+| App | `index.html`, `src/` (núcleo `nucleo.js` con JSDoc y `tsc --checkJs`), `public/` (datos inventados, service worker) |
+| Worker y CI | `worker/index.js` (`/version`, CSP), `wrangler.toml`, `.github/workflows/ci.yml` (puertas, deploy, pruebas en vivo, rollback) |
+| Torneo | `torneo/c1-js`, `torneo/c2-ts`, `torneo/c3-wasm`, `torneo/compartido` |
+| Oráculo y comparador | `tools/oraculo.py`, `tools/generar_casos.py`, `tools/comparar.mjs <datos> --harness src/harness.mjs` |
+| Puertas | `puerta.json`; herramientas en `tools/` (`entorno.py`, `datos-reales.mjs`, `prohibidos.mjs`, `sembrar.mjs`, `lint-enlaces.mjs`, `tamanos.mjs`, `tope_docs.py`, `escritor.py`, `cierre.py`, `fichas.mjs`, `delegado.py`, `nada_privado.py`, `carga-manual.mjs`) y `tests/` |
+| Capturas | `python -X utf8 tools/capturas.py` (guarda en `evidencia/capturas/`, ignorada por git) |
+| Fichas / pedidos | `docs/fichas.md` (7 paquetes npm, target wasm32, wrangler solo en la CI), `docs/pedidos.md` |
+
+## Lo que falta (en este orden)
+
+1. **El dueño**: ver las capturas (celular y compu) y dar el visto bueno (H1); elegir c1 o c2.
+2. **Subir el repo público** desde la rama `publicar` (no desde la vieja): `gh repo create luismarceloescudero-debug/ruta --public`
+   y push de `publicar` como `main`. Recién ahí el dueño hace la guía parte A (token de Cloudflare, secretos en GitHub).
+3. Con el token: CI despliega a `*.workers.dev`; verificar P07 y P08 contra la URL real (`RUTA_URL`); después dominio (guía parte B).
+4. P18: pedir ficha de Semgrep al dueño (o dejar la puerta en rojo con motivo). P09: axe-core y Lighthouse no están autorizados.
+5. Fase 1 en adelante (datos reales con fuente y nivel; P21 y P22 hoy marcadas «NO APLICA» en `puerta.json`).
+6. Si queda uso: verificar lo pendiente de `docs/02` (manual PDF del BCRA, dataset de combustible, términos de Google Maps) y leer
+   la base D1 en solo lectura.
+
+## Topes y uso
+
+Frenar si 5 h ≥ 70 %, semanal ≥ 60 %, o `puerta.py` devuelve 2, 4 o 5 (con 3, revertir el último commit). Cierre de esta tanda:
+5 h ~10 %, semanal 38 %.
+
+## Sin verificar
+
+Pesos de Flutter y Compose web (descartados en papel `[imposible: sin F7]`); tamaño del recorte PMTiles (binario no descargado, F4);
+límites gratis de Cloudflare y de la CI; que Cloudflare acepte `.com.ar` en el plan gratis; política actual de teselas de OSM;
+licencia de los precios de combustible; licencia de Atkinson Hyperlegible; el celular real del dueño (modelo no informado).

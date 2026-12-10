@@ -1,0 +1,25 @@
+:root { color-scheme: light dark; --fondo: #f4f1ea; --tarjeta: #fffdf8; --texto: #1d241f; --suave: #55605a; --marca: #1f5f4a; --marca-texto: #fff; --borde: #d6d1c4; --aviso: #8a4b00; --error: #a3201a; }
+@media (prefers-color-scheme: dark) { :root { --fondo: #14201a; --tarjeta: #1d2b24; --texto: #eef2ee; --suave: #a9b8ae; --marca: #6fcaa4; --marca-texto: #0d1a14; --borde: #30443a; --aviso: #f0b45c; --error: #ff8a80; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.app { max-width: 920px; margin: 0 auto; padding: 12px 14px 32px; display: grid; gap: 12px; }
+h1 { font-size: 1.15rem; margin: 4px 0 0; }
+.tabs, .monedas { display: flex; flex-wrap: wrap; gap: 8px; }
+button, .reservar { min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+button[aria-pressed="true"] { background: var(--marca); color: var(--marca-texto); border-color: var(--marca); font-weight: 600; }
+.reservar { background: var(--marca); color: var(--marca-texto); border-color: var(--marca); font-weight: 600; }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 14px; }
+.total { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
+.rango, .nota, .fecha { color: var(--suave); font-variant-numeric: tabular-nums; }
+.rango { white-space: nowrap; }
+.nota { font-size: .875rem; }
+.aviso { color: var(--aviso); font-weight: 600; }
+.error { color: var(--error); font-weight: 600; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.origen { color: var(--suave); font-size: .8125rem; }
+#mapa { height: 260px; border-radius: 14px; border: 1px solid var(--borde); overflow: hidden; background: var(--tarjeta); }
+.mapa-nota { margin: 6px 2px 0; }
+@media (min-width: 800px) { .app { grid-template-columns: 1fr 1fr; } .app > h1, .app > .tabs, .app > .pie { grid-column: 1 / -1; } #mapa { height: 340px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

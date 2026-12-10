@@ -1,0 +1,10 @@
+evidencia/
+privado/
+node_modules/
+__pycache__/
+*.pyc
+.env
+dist/
+target/
+.wrangler/
+*.log

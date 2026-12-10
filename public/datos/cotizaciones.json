@@ -1,0 +1,12 @@
+{
+ "USD": {
+  "valor": "1450.5",
+  "fecha": "2026-12-10",
+  "fuente": "dato de ejemplo"
+ },
+ "CLP": {
+  "valor": "1.55",
+  "fecha": "2026-12-10",
+  "fuente": "dato de ejemplo"
+ }
+}

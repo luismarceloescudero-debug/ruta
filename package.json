@@ -1,0 +1,22 @@
+{
+  "name": "ruta",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "armar": "node tools/armar.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:malos": "node --test tests/unit/malos.test.mjs",
+    "tipos": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "fast-check": "^4.11.0",
+    "maplibre-gl": "^6.22.0",
+    "pmtiles": "^4.5.0",
+    "preact": "^11.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

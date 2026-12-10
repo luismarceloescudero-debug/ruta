@@ -1,0 +1,14 @@
+name = "ruta"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# Navegar a una ruta que no existe devuelve 404 (no el index.html): el service worker propio maneja el sin-red.
+not_found_handling = "none"
+
+[vars]
+# La CI lo pisa en cada despliegue: wrangler deploy --var COMMIT:<sha>
+COMMIT = "local"

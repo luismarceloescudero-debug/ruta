@@ -1,0 +1,76 @@
+name: ci
+# Cada push a main: puertas -> deploy a Cloudflare Workers -> pruebas contra lo que quedo en vivo.
+# Los datos reales del dueño NO estan en el repo (privado/ esta fuera de git): las puertas que los necesitan
+# (P02 con datos reales, P03, P19 cruce) corren en la PC del dueño; aca corren las que no dependen de ellos.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  puertas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run test:malos
+      - run: npm run tipos
+      - run: node tools/prohibidos.mjs src
+      - run: node tools/lint-enlaces.mjs src
+      - run: node tools/sembrar.mjs --min 90 --n 30
+      - run: node tools/tamanos.mjs src --lineas 300 --kb 120
+      - run: node tools/fichas.mjs
+      - run: python tools/entorno.py
+      - run: python tools/nada_privado.py
+      - run: npm run armar
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Pruebas contra el worker local (mismo codigo que sube a Cloudflare)
+        run: |
+          node tools/servir-worker.mjs 8787 &
+          sleep 3
+          python tests/vivo/sin_red.py --url http://127.0.0.1:8787
+          python tests/e2e/guardia.py
+          python tests/e2e/celular.py
+
+  desplegar:
+    needs: puertas
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npm run armar
+      - name: Desplegar con la huella del commit
+        run: npx wrangler deploy --var COMMIT:${{ github.sha }}
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Pruebas en vivo (version y humo, con y sin service worker)
+        env:
+          RUTA_URL: ${{ vars.RUTA_URL }}
+        run: |
+          python tests/vivo/version.py --esperado ${{ github.sha }}
+          python tests/vivo/humo.py --sw con
+          python tests/vivo/humo.py --sw sin
+      - name: Volver al despliegue anterior si algo fallo
+        if: failure()
+        run: npx wrangler rollback --message "pruebas en vivo fallaron en ${{ github.sha }}"
