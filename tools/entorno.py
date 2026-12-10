@@ -1,13 +1,14 @@
 """P01 (parte 1): entorno Windows sano. Uso: python -X utf8 tools/entorno.py
 - Python >= 3.12 y Node >= 22 (el nucleo usa bigint y los tests usan node:test).
 - 0 archivos versionados con saltos CRLF en el indice (todo LF, regla del .gitattributes)."""
+import os
 import subprocess
 import sys
 
 fallas = []
 if sys.version_info < (3, 12):
     fallas.append(f"Python {sys.version.split()[0]} < 3.12")
-nodo = subprocess.run(["node", "--version"], capture_output=True, text=True, shell=True).stdout.strip()
+nodo = subprocess.run(["node", "--version"], capture_output=True, text=True, shell=(os.name == "nt")).stdout.strip()
 try:
     if int(nodo.lstrip("v").split(".")[0]) < 22:
         fallas.append(f"Node {nodo} < 22")
