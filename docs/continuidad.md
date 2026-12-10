@@ -35,8 +35,10 @@ Tope: 20 KB (puerta P13). Si se pasa, se resume; no se agranda. Pedidos del due�
 Rama `claude/fase-1-presupuesto-7274a1` (base `f5bea7d`). Spec: `docs/specs/fase-1-presupuesto.md` (F1-F13). Agrega vehículo con
 consumo (`src/tarifas.js`), temporada por noche, inflación como fila propia (`src/inflacion.js`), probabilidad de entrar
 (`src/riesgo.js`), aviso de cotización vieja (`src/cotizacion.js`) y datos reales del BCRA (`tools/traer_datos.py`). Sin vehículo ni
-fecha da los mismos importes de la fase 0. Oráculo y cifras de control exactas. **Falta**: visto bueno del dueño (capturas en
-`evidencia/f1/`) y publicar por clon limpio. Sin hacer: feriados y Semana Santa, precios reales (combustible, alojamiento).
+fecha da los mismos importes de la fase 0. Oráculo y cifras de control exactas. **PUBLICADA el 10/12/2026** (commit público 7b45d7e). **Fase 1b (feriados y Semana Santa)**: hecha en local en la misma rama
+(`docs/specs/fase-1b-feriados.md`, `src/feriados.js`, `tools/traer_feriados.py`, `public/datos/feriados.json` de ArgentinaDatos); sin lista
+para un año = aviso en pantalla, no inventa. Falta visto bueno del dueño (capturas en `evidencia/f1/*semana-santa*`) y publicar. Sin
+hacer: precios reales (combustible, alojamiento), feriados provinciales y de otros países.
 
 ## Fase 3 (lugares): HECHA en local, publicada con el visto bueno del dueño del 11/12/2026
 

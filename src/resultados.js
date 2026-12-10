@@ -13,7 +13,10 @@ function detalle(res) {
   const t = res.temporada, i = res.inflacion;
   const temporada = t ? `Temporada de las noches en destino: ${t.alta} alta, ${t.media} media, ${t.baja} baja.` : 'Sin fecha: temporada media.';
   const inflacion = i ? `Inflación esperada: ${i.meses} ${i.meses === 1 ? 'mes' : 'meses'} al ${i.mensual.replace('.', ',')} % mensual.` : 'Sin inflación esperada (salida en el mes de los precios).';
-  return `${res.vehiculo.nombre} · ${plural(res.litros, 'litro', 'litros')} ida y vuelta · ${temporada} ${inflacion}`;
+  const f = res.feriados;
+  const largas = !f ? '' : f.nochesLargas > 0 ? ` ${plural(f.nochesLargas, 'noche', 'noches')} de fin de semana largo o Semana Santa (alta).` : '';
+  const aviso = f && f.sinDato.length ? ` Sin lista de feriados para ${f.sinDato.join(' y ')}: solo cuenta Semana Santa.` : '';
+  return `${res.vehiculo.nombre} · ${plural(res.litros, 'litro', 'litros')} ida y vuelta · ${temporada}${largas}${aviso} ${inflacion}`;
 }
 
 /** @param {{ cotizaciones: any }} o */

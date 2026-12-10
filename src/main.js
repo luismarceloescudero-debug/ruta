@@ -20,14 +20,14 @@ function botonTema() {
   return b;
 }
 
-Promise.all([json('lugares'), json('cotizaciones'), json('ipc'), json('catalogo')]).then(([datos, cotizaciones, ipc, catalogo]) => {
+Promise.all([json('lugares'), json('cotizaciones'), json('ipc'), json('catalogo'), json('feriados')]).then(([datos, cotizaciones, ipc, catalogo, fer]) => {
   const lugares = aplanar(datos);
   const resultados = crearResultados({ cotizaciones });
   const error = h('p', { class: 'error', role: 'alert' });
   const formulario = crearFormulario({
     datos, lugares,
     alArmar: ({ entrada, origen, destino, desde }) => {
-      const res = armar({ ...entrada, ipc }, lugares);
+      const res = armar({ ...entrada, ipc, feriados: { anios: fer.anios, fechas: fer.feriados.map((f) => f.fecha) } }, lugares);
       error.textContent = 'error' in res ? `No se puede armar: ${TEXTO_ERROR[res.error] ?? res.error}.` : '';
       if ('ok' in res) resultados.mostrar(res.ok, { entrada, origen, destino, desde });
     },

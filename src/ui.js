@@ -28,7 +28,7 @@ export const TEXTO_ERROR = {
   horas_invalidas: 'las horas de manejo tienen que ser entre 1 y 12', presupuesto_invalido: 'el presupuesto no es un número válido',
   vehiculo_desconocido: 'elegí un vehículo de la lista', fecha_invalida: 'la fecha de salida no es válida',
   fecha_fuera_de_rango: 'la salida tiene que ser dentro de los próximos 24 meses', ipc_faltante: 'falta el dato de inflación',
-  ipc_invalido: 'el dato de inflación no es válido', rango_invalido: 'el rango de precios no es válido',
+  ipc_invalido: 'el dato de inflación no es válido', feriados_invalidos: 'la lista de feriados no es válida', rango_invalido: 'el rango de precios no es válido',
 };
 
 /** Muestra centavos de pesos en la moneda pedida; si falta la cotizacion lo dice, nunca inventa un numero. */

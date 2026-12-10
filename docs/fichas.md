@@ -50,3 +50,6 @@ Instagram, YouTube ni ningún sitio. Lugares reales con nombre: fase aparte, des
 | Consumo por vehículo (`src/tarifas.js`) | Valores típicos redondeados, **sin fuente verificada** | Propio | `supuesto` | Cambiar `dl100` |
 | Temporadas y factores 1,30 / 1,00 / 0,85 | Criterio propio, **sin fuente verificada**; no incluye feriados ni Semana Santa | Propio | `supuesto` | Cambiar `temporadaDe` y `PERMIL` |
 | Precio del gasoil (145.000 / 175.000 centavos el litro) | Inventado para la demostración | Propio | `supuesto` | Cambiar `NIVELES` |
+
+| Feriados nacionales de Argentina (`public/datos/feriados.json`) | ArgentinaDatos, `api.argentinadatos.com/v1/feriados/AAAA` (código MIT, repo `enzonotario/argentinadatos.com`, 255 estrellas, activo el 10/12/2026), probada en vivo: 2026 y 2027 sí, 2028 da 404. Sirve JSON estático | Licencia MIT del código; de las series, sin cláusula leída | `publicado`. Fechas «trasladables» de años futuros = las de calendario, pueden moverse | `python -X utf8 tools/traer_feriados.py` (no pisa nada si falla; omite años sin lista). Deshacer: volver el archivo del commit anterior |
+| Semana Santa | Algoritmo de Pascua (Meeus/Jones/Butcher), `src/feriados.js` | Cálculo propio | `estimado` (exacto, no cargado) | Sin dato que actualizar |

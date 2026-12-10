@@ -38,10 +38,12 @@ export function temporadaDe(f) {
   return 'media';
 }
 
-/** Cuenta noche por noche (la noche i es la del dia desde + i) y suma los milesimos. @param {string} desde @param {number} noches */
-export function estadia(desde, noches) {
+/** Cuenta noche por noche (la noche i es la del dia desde + i) y suma los milesimos. `larga(dia)` dice si esa noche es de fin de
+ * semana largo (feriados, Semana Santa) y entonces es alta; sin ella, da lo mismo que la fase 1.
+ * @param {string} desde @param {number} noches @param {(d: string) => boolean} [larga] */
+export function estadia(desde, noches, larga) {
   const r = { alta: 0, media: 0, baja: 0, permil: 0 };
-  for (let i = 0; i < noches; i++) { const t = temporadaDe(sumarDias(desde, i)); r[t]++; r.permil += PERMIL[t]; }
+  for (let i = 0; i < noches; i++) { const d = sumarDias(desde, i); const t = larga?.(d) ? 'alta' : temporadaDe(d); r[t]++; r.permil += PERMIL[t]; }
   return r;
 }
 

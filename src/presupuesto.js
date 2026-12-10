@@ -3,13 +3,15 @@
 // Las cuentas de plata las hace el nucleo (centavos enteros, bigint); aca solo se arman las filas.
 import { total, rango } from './nucleo.js';
 import { distanciaKm } from './geo.js';
+import { sumarDias } from './enlaces.js';
 import { VEHICULOS, VEHICULO_DEFECTO, MAX_MESES, fechaValida, estadia, mesesHasta } from './tarifas.js';
 import { ajusteInflacion, parsearIpc } from './inflacion.js';
 import { probEntra } from './riesgo.js';
+import { conjuntoFeriados, nocheLarga, aniosSinDato, feriadosValidos } from './feriados.js';
 
 /** @typedef {import('./geo.js').Lugar} Lugar */
 /** vehiculoId, desde (AAAA-MM-DD de la salida) e ipc ({ mensual: '2.2', ... }) son opcionales: sin ellos da lo mismo que la fase 0.
- * @typedef {{ origenId: string, destinoId: string, personas: number, noches: number, horasManejo: number, presupuesto: number | null, vehiculoId?: string, desde?: string, ipc?: { mensual: string, fecha?: string, fuente?: string } }} Entrada */
+ * @typedef {{ origenId: string, destinoId: string, personas: number, noches: number, horasManejo: number, presupuesto: number | null, vehiculoId?: string, desde?: string, ipc?: { mensual: string, fecha?: string, fuente?: string }, feriados?: { anios: number[], fechas: string[] } }} Entrada */
 
 export const KM_POR_HORA = 80; // velocidad media supuesta
 export const FACTOR_RUTA = 1.3; // la ruta real es mas larga que la linea recta
@@ -30,7 +32,7 @@ const medio = (a, b) => Math.floor((2 * a + b) / (2 * b));
 
 /**
  * @param {Entrada} e @param {Lugar[]} lugares
- * @returns {{ ok: { km: number, horasIda: number, nochesPaso: number, litros: number, vehiculo: import('./tarifas.js').Vehiculo, temporada: ReturnType<typeof estadia> | null, inflacion: { meses: number, mensual: string } | null, propuestas: any[] } } | { error: string }}
+ * @returns {{ ok: { km: number, horasIda: number, nochesPaso: number, litros: number, vehiculo: import('./tarifas.js').Vehiculo, temporada: ReturnType<typeof estadia> | null, feriados: { nochesLargas: number, sinDato: number[] } | null, inflacion: { meses: number, mensual: string } | null, propuestas: any[] } } | { error: string }}
  */
 export function armar(e, lugares) {
   const o = lugares.find((l) => l.id === e.origenId), d = lugares.find((l) => l.id === e.destinoId);
@@ -48,6 +50,7 @@ export function armar(e, lugares) {
   if (meses > MAX_MESES) return { error: 'fecha_fuera_de_rango' };
   if (meses > 0 && e.ipc === undefined) return { error: 'ipc_faltante' };
   if (e.ipc !== undefined && !parsearIpc(e.ipc?.mensual)) return { error: 'ipc_invalido' };
+  if (e.feriados !== undefined && !feriadosValidos(e.feriados)) return { error: 'feriados_invalidos' };
 
   const km = Math.round(distanciaKm(o, d) * FACTOR_RUTA);
   const horasIda = Math.ceil(km / KM_POR_HORA);
@@ -56,7 +59,10 @@ export function armar(e, lugares) {
   const dias = e.noches + nochesPaso + 1;
   const litros = Math.ceil((2 * km * vehiculo.dl100) / 1000);
   const cruza = o.pais !== d.pais;
-  const temporada = conFecha ? estadia(/** @type {string} */ (e.desde), e.noches) : null;
+  const fechas = conFecha ? conjuntoFeriados(e.feriados?.fechas ?? []) : null;
+  const larga = (/** @type {string} */ d) => nocheLarga(d, /** @type {Set<string>} */ (fechas));
+  const temporada = conFecha ? estadia(/** @type {string} */ (e.desde), e.noches, larga) : null;
+  const feriados = conFecha ? { nochesLargas: Array.from({ length: e.noches }, (_, i) => i).filter((i) => larga(sumarDias(/** @type {string} */ (e.desde), i))).length, sinDato: aniosSinDato(/** @type {string} */ (e.desde), e.noches, e.feriados?.anios ?? []) } : null;
   const permil = temporada ? temporada.permil : 1000 * e.noches;
   const gasoil = vehiculo.combustible === 'gasoil';
   const conInflacion = meses > 0 && e.ipc !== undefined;
@@ -91,5 +97,5 @@ export function armar(e, lugares) {
   });
   const malo = propuestas.find((p) => 'error' in p);
   if (malo) return { error: /** @type {any} */ (malo).error };
-  return { ok: { km, horasIda, nochesPaso, litros, vehiculo, temporada, inflacion: conInflacion ? { meses, mensual: /** @type {string} */ (e.ipc?.mensual) } : null, propuestas } };
+  return { ok: { km, horasIda, nochesPaso, litros, vehiculo, temporada, feriados, inflacion: conInflacion ? { meses, mensual: /** @type {string} */ (e.ipc?.mensual) } : null, propuestas } };
 }
