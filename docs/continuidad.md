@@ -50,6 +50,15 @@ Código: `src/catalogo.js` (modelo, importador sin pérdida, árbol), `src/lugar
 (79 de 79, 0 descartados; P03 lo usa). Capturas: `python -X utf8 tools/capturas_lugares.py --url <url> [--real privado/catalogo-real.json]`.
 Decisión del dueño: los reels **no son lugares**; los lugares reales vendrán de **OpenStreetMap** (D17, fase propia, 418 MB, ODbL) y falta
 ponerle nombre a las 79 pistas (D18: leer la base D1 o exportar la colección). Color por rol y contrastes ≥ 4,5 medidos.
+**Fase 3b (11/12): colección de Instagram del dueño importada.** `src/instagram.js` + `tools/importar-instagram.mjs privado/instagram-export`
+(escribe `privado/catalogo-instagram.json`; en la app: Lugares → «Cargar un archivo de lugares»). Resultado con el export real: 452 reels en las
+colecciones Escapadas / Para viajar / Excursiones / Restobar → **449 pistas** (3 repetidas, 0 descartadas); 84 con precio entendido; **175 quedan
+«Para revisar»** (tipo o región sin regla). La colección «Comidas» (334) NO se importó por defecto (puede ser de recetas): `--colecciones "…,Comidas"`.
+Límite honesto: tipo y región son aproximados (reglas por palabras); falta editarlos desde la pantalla (D19).
+**Cómo volver atrás:** código = revertir el commit de la fase 3b en el repo público (`git revert <sha>`); datos = borrar `privado/catalogo-instagram.json`,
+`privado/instagram-export/` y la clave `ruta.catalogo.v1` (o tocar «Volver a los de demostración»). Si se quiere otro criterio: cambiar las reglas de
+`src/instagram.js` y volver a correr el importador; las pruebas `tests/unit/instagram.test.mjs` fijan lo que debe seguir pasando.
+Pendiente de la fase 3: P15 (`evidencia/cierre.md` y corrida completa de `puerta.py`), P18 (Semgrep sin autorizar), recolector OpenStreetMap (D17).
 Choca con otras fases en: `index.html`, `src/main.js` (barra Armar/Lugares), `src/enlaces.js` (`safeUrl(u, null)`).
 
 ## Dónde está el código (rama `worktree-fase-t-0`, worktree `.claude/worktrees/fase-t-0`)

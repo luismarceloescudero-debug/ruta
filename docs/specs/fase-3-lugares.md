@@ -39,6 +39,21 @@ lugar real tiene nombre (y con el tiempo vendrá de OpenStreetMap, fase propia c
 | L15 | La pantalla separa «Lugares» y «Para investigar» con sus cantidades; el filtro Tips y las migas valen en las dos; agregar una pista a mano (enlace, nota, tipo, región, precio) y pasarla a lugar anda sin red | test del modelo + capturas |
 | L16 | Todo enlace mostrado pasa por `safeUrl`, que ahora acepta cualquier host `https` solo si se lo pide (`hosts = null`); `javascript:`, `http:` y claves en la URL siguen rechazados | test |
 
+## Ampliación del 11/12 (2): importar la colección de Instagram del dueño (D18)
+
+El dueño entregó su exportación oficial de Instagram (`saved_collections.json` y `saved_posts.json`). Trae, por cada reel guardado: enlace, descripción,
+cuenta dueña y la colección donde lo puso. Es **dato propio del dueño: vive solo en `privado/`** (ignorado por git) y en su equipo; el repo solo lleva
+el código y pruebas con datos inventados. No se hace scraping: se lee el archivo que el dueño exportó.
+
+| # | Criterio | Cómo se mide |
+|---|---|---|
+| L17 | Los textos del export (doble codificados: «DescripciÃ³n») se arreglan; un texto que no se puede arreglar queda como estaba, nunca roto ni vacío | test |
+| L18 | Se importan solo las colecciones pedidas (por defecto Escapadas, Para viajar, Excursiones y Restobar); cada reel guardado da **una** pista aunque esté en dos colecciones (se suman las colecciones); entradas = pistas + descartadas con aviso | test |
+| L19 | `tipo` y `region` se deducen **solo** por reglas escritas (colección y palabras de la descripción); sin regla que aplique quedan vacíos y la pantalla los muestra en «Para revisar». Nada se adivina | test |
+| L20 | El precio sale de un importe con moneda dentro de la descripción (nunca de un número suelto, como un teléfono); sin importe queda sin precio | test |
+| L21 | La pista conserva: enlace al reel, enlace al perfil de la cuenta, cuenta, nota (descripción recortada) y colecciones; no inventa nombre de lugar (la cuenta no es el lugar) | test |
+| L22 | `node tools/importar-instagram.mjs <carpeta-export>` informa cuántas entró, cuántas por tipo y región y cuántas quedan para revisar, y escribe `privado/catalogo-instagram.json` | corrida con el export real |
+
 ## Invariantes
 
 1. Plata en centavos enteros (`Number.isSafeInteger`), sin coma flotante; moneda siempre explícita.

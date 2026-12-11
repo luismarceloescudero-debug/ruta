@@ -33,6 +33,8 @@ del `package.json` y del `package-lock.json`.
 | 79 pistas de **ruta-2027** (guardadas desde reels) | `privado/datos-reales/d1-lugares.json`, que el dueño trajo de ruta-2027. Solo `tipo`, `region` y `precio` en texto; **sin nombre ni enlace** | `reel` (lo dijo el reel, sin segunda fuente) | `privado/` (ignorado por git) o el equipo del dueño (`localStorage`, claves `ruta.catalogo.v1`, `ruta.pistas.v1`, `ruta.promovidos.v1`) | 0. Borrar `privado/catalogo-real.json` y las claves |
 | Pistas y lugares cargados a mano | El dueño, en la pantalla Lugares | `manual` | `localStorage` del equipo | 0 |
 
+| 449 pistas de la **colección de Instagram del dueño** | Exportación oficial que el dueño pidió a Instagram (`saved_collections.json`, colecciones Escapadas, Para viajar, Excursiones y Restobar; 452 reels, 3 repetidos). Trae enlace, descripción, cuenta dueña y colección. Tipo y región se **deducen por reglas escritas** (`src/instagram.js`), no por IA | `reel` (sin verificar; los datos de contacto de terceros que aparezcan en una descripción quedan solo en el equipo del dueño) | `privado/instagram-export/` (solo los dos archivos de «guardados»; lo demás del export, como mensajes y seguridad, se mandó a la Papelera) y `privado/catalogo-instagram.json` | 0. Salida: borrar esas dos rutas y la clave `ruta.catalogo.v1` del navegador |
+
 Sin dependencias nuevas. Los enlaces de pistas aceptan **cualquier host `https`** (sin usuario ni clave) mediante `safeUrl(url, null)`: lo carga el
 dueño, se abre con `rel="noopener noreferrer"` y nunca se usa para Reservar (que sigue con lista blanca). **No** se hace scraping de
 Instagram, YouTube ni ningún sitio. Lugares reales con nombre: fase aparte, desde OpenStreetMap (ODbL), con su propia ficha.

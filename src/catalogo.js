@@ -4,7 +4,7 @@
 /** @typedef {{ moneda: 'ARS'|'USD'|'CLP', centavos: number, desde: boolean }} Importe */
 /** @typedef {{ estado: 'ok'|'sin_precio'|'no_entendido', texto: string, importes: Importe[] }} Precio */
 /** @typedef {{ url: string, host: string, fuente: 'instagram'|'youtube'|'otro' }} Enlace */
-/** @typedef {{ id: string, estado: 'lugar'|'pista', nombre?: string, nota?: string, tipo: string, region: string, provincia?: string, precio: Precio, enlaces: Enlace[], enlacesRechazados?: string[], fuente: string, nivel: string, problemas: string[] }} LugarCatalogo */
+/** @typedef {{ id: string, estado: 'lugar'|'pista', nombre?: string, nota?: string, cuenta?: string, colecciones?: string[], tipo: string, region: string, provincia?: string, precio: Precio, enlaces: Enlace[], enlacesRechazados?: string[], fuente: string, nivel: string, problemas: string[] }} LugarCatalogo */
 /** @typedef {{ clave: string, etiqueta: string, total: number, hijos: Nodo[], lugares: LugarCatalogo[] }} Nodo */
 
 export const TIPOS = { gastronomia: 'Gastronomía', alojamiento: 'Alojamiento', tip: 'Tips', naturaleza: 'Naturaleza', experiencia: 'Experiencias' };
@@ -65,14 +65,15 @@ export function importar(lista, { fuente, nivel, prefijo = 'l' }) {
     if (r === null || typeof r !== 'object' || Array.isArray(r)) { avisos.push({ posicion: i, motivo: 'no es un registro (objeto con tipo, region y precio)' }); return; }
     const texto = (v) => (typeof v === 'string' ? v.trim() : '');
     const tipo = texto(r.tipo), region = texto(r.region), provincia = texto(r.provincia);
-    const problemas = [], nombre = texto(r.nombre), nota = texto(r.nota);
+    const problemas = [], nombre = texto(r.nombre), nota = texto(r.nota), cuenta = texto(r.cuenta);
+    const colecciones = Array.isArray(r.colecciones) ? r.colecciones.filter((c) => typeof c === 'string' && c.trim()).map((c) => c.trim()) : [];
     if (!(tipo in TIPOS)) problemas.push('tipo_desconocido');
     if (!REGIONES.includes(region)) problemas.push('region_desconocida');
     const leidos = [...crudos(r.enlaces), ...crudos(r.enlace)].map((e) => [String(e), leerEnlace(e)]);
     const enlaces = leidos.filter(([, e]) => e).map(([, e]) => e), rechazados = leidos.filter(([, e]) => !e).map(([t]) => t);
     if (rechazados.length) problemas.push('enlace_invalido');
     lugares.push({
-      id: `${prefijo}-${String(i + 1).padStart(3, '0')}`, estado: nombre ? 'lugar' : 'pista', ...(nombre ? { nombre } : {}), ...(nota ? { nota } : {}),
+      id: `${prefijo}-${String(i + 1).padStart(3, '0')}`, estado: nombre ? 'lugar' : 'pista', ...(nombre ? { nombre } : {}), ...(nota ? { nota } : {}), ...(cuenta ? { cuenta } : {}), ...(colecciones.length ? { colecciones } : {}),
       tipo, region, ...(provincia ? { provincia } : {}), precio: leerPrecio(r.precio), enlaces, ...(rechazados.length ? { enlacesRechazados: rechazados } : {}), fuente, nivel, problemas,
     });
   });

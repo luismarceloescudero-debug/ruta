@@ -64,6 +64,7 @@ export function crearLugares({ demo, almacen = globalThis.localStorage ?? null }
     h('p', { class: `precio ${l.precio.estado}` }, textoPrecio(l.precio)),
     l.precio.estado === 'ok' && l.precio.texto ? h('p', { class: 'nota' }, `Texto original: ${l.precio.texto}`) : '',
     l.nota ? h('p', { class: 'nota' }, `Nota: ${l.nota}`) : '',
+    l.cuenta ? h('p', { class: 'nota' }, `Cuenta: ${l.cuenta}${l.colecciones?.length ? ` · Colección: ${l.colecciones.join(', ')}` : ''}`) : '',
     enlaces(l),
     l.enlacesRechazados?.length ? h('p', { class: 'error', role: 'alert' }, `Enlace que no sirve: ${l.enlacesRechazados.join(', ')}`) : '',
     l.problemas.length ? h('p', { class: 'error', role: 'alert' }, `Para revisar: ${l.problemas.map((p) => PROBLEMA_TEXTO[p] ?? p).join(', ')}.`) : '',

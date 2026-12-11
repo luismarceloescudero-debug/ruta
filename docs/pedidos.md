@@ -22,4 +22,5 @@ Cada pedido tiene un número D, el texto casi literal y un estado: `abierto`, `e
 | D15 | Ruta en un mapa real (calles, pueblos, ruta por camino), 100 % realista y funcional | esperando al dueño: necesita datos de mapa y un servicio de rutas (ver continuidad) |
 | D16 | Clima en vivo y ubicación en tiempo real en la portada | esperando al dueño: servicio externo de clima, permiso de ubicación y ficha |
 | D17 | Los reels, reseñas de youtubers y cualquier enlace son **pistas para investigar**, no lugares; los lugares reales vienen de OpenStreetMap | en curso: pistas hechas (fase 3); **OpenStreetMap: abierto** (fase propia con ficha, extracto Geofabrik de Argentina 418 MB, ODbL) |
-| D18 | Ponerle nombre a las 79 pistas de ruta-2027 | esperando al dueño: leer la base D1 en solo lectura o exportar su colección |
+| D18 | Ponerle nombre a las 79 pistas de ruta-2027 | en curso: el dueño entregó su exportación de Instagram (11/12): **449 pistas importadas** con cuenta, enlace y colección. Las 79 viejas no traen enlace: se cruzan solo si coincide un código (5 de 21 coinciden); el resto queda como pistas. Falta el nombre real del lugar |
+| D19 | Poder corregir tipo, región y nombre de una pista desde la pantalla (175 de 449 quedan «Para revisar» porque ninguna regla alcanzó) | abierto |
